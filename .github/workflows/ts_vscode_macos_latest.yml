@@ -31,6 +31,9 @@ jobs:
       - name: Execute source script
         working-directory: source
         shell: bash
+        env:
+          # @vscode/ripgrep 的 postinstall 从 GitHub Releases 拉二进制，匿名请求会被 403 限流
+          GITHUB_TOKEN: ${{ secrets.COMPILER_PAT }}
         run: |
           set -euo pipefail
           chmod +x 'ts/vscode/macos/latest/get_vscode.sh'
