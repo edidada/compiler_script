@@ -1,0 +1,44 @@
+name: build ts/vscode/macos/latest
+
+on:
+  push:
+    branches:
+      - 'ts/vscode/macos/latest'
+  pull_request:
+    branches:
+      - 'ts/vscode/macos/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 240
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'ts/vscode/macos/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'ts/vscode/macos/latest/get_vscode.sh'
+          './ts/vscode/macos/latest/get_vscode.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: vscode-darwin-arm64
+          path: source/_vscode_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
