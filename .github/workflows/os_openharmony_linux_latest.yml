@@ -5,8 +5,9 @@ name: build os/openharmony/linux/latest
 # 为什么能跑托管 runner：manifest 只有 492 个仓，--depth=1 全量约 20~25 GB，
 # prebuilts 约 8 GB，mini 产品 out/ 约 6~8 GB；脚本会先删掉 dotnet /
 # Android SDK / hostedtoolcache / docker 镜像腾出空间，再按阶段检查剩余磁盘。
-# 完整 rk3568（带 selinux + JS api）在 4 核上容易顶到 6 小时上限，所以默认
-# 用 rk3568_mini_system（同一条 GN/ninja 构建链的最小产品集）。
+# 产品默认 rk3568（上游 CI 用的标准系统参考产品）：mini 变体（rk3568_mini_system）
+# 在 6.1-Release 上是坏的——vendor 配置引用了 rockchip_products 里没定义的
+# is_support_boot_animation feature，且缺 rust_libc 部件，gn gen 直接失败。
 on:
   push:
     branches: ['os/openharmony/linux/latest']
@@ -21,7 +22,7 @@ on:
       product:
         description: '产品名（rk3568_mini_system / rk3568 / ...）'
         required: false
-        default: 'rk3568_mini_system'
+        default: 'rk3568'
 
 permissions:
   contents: read
@@ -49,7 +50,7 @@ jobs:
         shell: bash
         env:
           OH_BRANCH: ${{ github.event.inputs.oh_branch || 'OpenHarmony-6.1-Release' }}
-          PRODUCT: ${{ github.event.inputs.product || 'rk3568_mini_system' }}
+          PRODUCT: ${{ github.event.inputs.product || 'rk3568' }}
           # repo / prebuilts 会打 GitHub API 与 huaweicloud 镜像，带 token 能避开匿名限流
           GITHUB_TOKEN: ${{ secrets.COMPILER_PAT }}
         run: |
@@ -61,7 +62,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: openharmony-${{ github.event.inputs.product || 'rk3568_mini_system' }}-images
+          name: openharmony-${{ github.event.inputs.product || 'rk3568' }}-images
           path: source/_openharmony_build/artifacts/*
           if-no-files-found: error
           retention-days: 7
