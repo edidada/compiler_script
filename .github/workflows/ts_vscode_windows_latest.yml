@@ -1,0 +1,47 @@
+name: build ts/vscode/windows/latest
+
+on:
+  push:
+    branches:
+      - 'ts/vscode/windows/latest'
+  pull_request:
+    branches:
+      - 'ts/vscode/windows/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 240
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$env:GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'ts/vscode/windows/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: pwsh
+        env:
+          # @vscode/ripgrep 的 postinstall 从 GitHub Releases 拉二进制，匿名请求会被 403 限流
+          GITHUB_TOKEN: ${{ secrets.COMPILER_PAT }}
+        run: |
+          & './ts/vscode/windows/latest/build_vscode.ps1'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: vscode-win32-x64
+          path: source/_vscode_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
