@@ -308,6 +308,7 @@
 | .github/workflows/ts_vscode_linux_latest.yml | ts/vscode/linux/latest | linux | latest | ts/vscode/linux/latest/get_vscode.sh |
 | .github/workflows/ts_vscode_macos_latest.yml | ts/vscode/macos/latest | macos | latest | ts/vscode/macos/latest/get_vscode.sh |
 | .github/workflows/ts_vscode_windows_latest.yml | ts/vscode/windows/latest | windows | latest | ts/vscode/windows/latest/build_vscode.ps1 |
+| .github/workflows/os_openharmony_linux_latest.yml | os/openharmony/linux/latest | linux | latest | os/openharmony/linux/latest/get_openharmony.sh |
 | .github/workflows/zig_zap_linux_0_11_0.yml | zig/zap/linux/0_11_0 | linux | 0_11_0 | zig/zap/linux/0_11_0/get_zap_0_11_0.sh |
 | .github/workflows/zig_zig_linux_0_15_2.yml | zig/zig/linux/0_15_2 | linux | 0_15_2 | zig/zig/linux/0_15_2/get_zig_0_15_2.sh |
 | .github/workflows/zig_zig_linux_0_15_2.yml | zig/zig/linux/0_15_2 | linux | 0_15_2 | zig/zig/linux/0_15_2/get_zig_0_15_2.sh |
