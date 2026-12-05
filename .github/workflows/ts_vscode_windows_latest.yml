@@ -32,6 +32,9 @@ jobs:
       - name: Execute source script
         working-directory: source
         shell: pwsh
+        env:
+          # @vscode/ripgrep 的 postinstall 从 GitHub Releases 拉二进制，匿名请求会被 403 限流
+          GITHUB_TOKEN: ${{ secrets.COMPILER_PAT }}
         run: |
           & './ts/vscode/windows/latest/build_vscode.ps1'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
