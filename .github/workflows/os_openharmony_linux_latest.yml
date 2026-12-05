@@ -1,0 +1,67 @@
+name: build os/openharmony/linux/latest
+
+# OpenHarmony 整机构建：repo init/sync（492 仓，--depth=1）+ prebuilts_download.sh + build.sh。
+#
+# 为什么能跑托管 runner：manifest 只有 492 个仓，--depth=1 全量约 20~25 GB，
+# prebuilts 约 8 GB，mini 产品 out/ 约 6~8 GB；脚本会先删掉 dotnet /
+# Android SDK / hostedtoolcache / docker 镜像腾出空间，再按阶段检查剩余磁盘。
+# 完整 rk3568（带 selinux + JS api）在 4 核上容易顶到 6 小时上限，所以默认
+# 用 rk3568_mini_system（同一条 GN/ninja 构建链的最小产品集）。
+on:
+  push:
+    branches: ['os/openharmony/linux/latest']
+  pull_request:
+    branches: ['os/openharmony/linux/latest']
+  workflow_dispatch:
+    inputs:
+      oh_branch:
+        description: 'OpenHarmony manifest 分支'
+        required: false
+        default: 'OpenHarmony-6.1-Release'
+      product:
+        description: '产品名（rk3568_mini_system / rk3568 / ...）'
+        required: false
+        default: 'rk3568_mini_system'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source \
+            -- --depth=1 --single-branch --branch 'os/openharmony/linux/latest'
+
+      - name: Build OpenHarmony
+        working-directory: source
+        shell: bash
+        env:
+          OH_BRANCH: ${{ github.event.inputs.oh_branch || 'OpenHarmony-6.1-Release' }}
+          PRODUCT: ${{ github.event.inputs.product || 'rk3568_mini_system' }}
+          # repo / prebuilts 会打 GitHub API 与 huaweicloud 镜像，带 token 能避开匿名限流
+          GITHUB_TOKEN: ${{ secrets.COMPILER_PAT }}
+        run: |
+          set -euo pipefail
+          chmod +x -- 'os/openharmony/linux/latest/get_openharmony.sh'
+          './os/openharmony/linux/latest/get_openharmony.sh'
+
+      - name: Upload images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openharmony-${{ github.event.inputs.product || 'rk3568_mini_system' }}-images
+          path: source/_openharmony_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 7
