@@ -27,9 +27,8 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+# 不设 concurrency：同一分支上要能同时跑多个产品（push 触发的 run 会把
+# 手工 dispatch 的产品构建 cancel 掉，实测如此）。
 
 jobs:
   build:
