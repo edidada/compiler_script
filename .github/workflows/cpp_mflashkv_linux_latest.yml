@@ -1,0 +1,51 @@
+name: build cpp/mflashkv/linux/latest
+
+on:
+  push:
+    branches:
+      - 'cpp/mflashkv/linux/latest'
+  pull_request:
+    branches:
+      - 'cpp/mflashkv/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # DOCA 3.4.x 公开 apt 源只提供 ubuntu24.04 / ubuntu26.04 / rhel，没有 22.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'cpp/mflashkv/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        env:
+          MF_REF: main
+          ARCH: sm_90
+          DEPTH: 256
+        run: |
+          set -euo pipefail
+          chmod +x 'cpp/mflashkv/linux/latest/get_mflashkv.sh'
+          './cpp/mflashkv/linux/latest/get_mflashkv.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: mflashkv-linux-x64
+          path: source/_mflashkv_build/artifacts
+          if-no-files-found: error
+          retention-days: 14
