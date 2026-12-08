@@ -97,6 +97,7 @@
 | .github/workflows/cpp_llvm_v_linux_18_1_8.yml | cpp/llvm_v/linux/18_1_8 | linux | 18_1_8 | cpp/llvm_v/linux/18_1_8/get_llvm_18_1_8_linux.sh |
 | .github/workflows/cpp_llvm_v_linux_22_1_0.yml | cpp/llvm_v/linux/22_1_0 | linux | 22_1_0 | cpp/llvm_v/linux/22_1_0/get_llvm_22_1_0_linux.sh |
 | .github/workflows/cpp_llvm_v_linux_latest.yml | cpp/llvm_v/linux/latest | linux | latest | cpp/llvm_v/linux/latest/get_llvm.sh |
+| .github/workflows/cpp_mflashkv_linux_latest.yml | cpp/mflashkv/linux/latest | linux | latest | cpp/mflashkv/linux/latest/get_mflashkv.sh |
 | .github/workflows/cpp_miniob_linux_2_1_12.yml | cpp/miniob/linux/2_1_12 | linux | 2_1_12 | cpp/miniob/linux/2_1_12/get_miniob_2_1_12.sh |
 | .github/workflows/cpp_miniob_linux_latest.yml | cpp/miniob/linux/latest | linux | latest | cpp/miniob/linux/latest/get_miniob.sh |
 | .github/workflows/cpp_muduo_v_linux_2_0_3.yml | cpp/muduo_v/linux/2_0_3 | linux | 2_0_3 | cpp/muduo_v/linux/2_0_3/get_muduo2_0_3.sh |
