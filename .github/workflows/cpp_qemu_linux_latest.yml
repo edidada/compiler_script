@@ -1,0 +1,58 @@
+name: build cpp/qemu/linux/latest
+
+on:
+  push:
+    branches:
+      - 'cpp/qemu/linux/latest'
+  pull_request:
+    branches:
+      - 'cpp/qemu/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        env:
+          # 留空 -> 脚本自己解析上游最新稳定 tag（vX.Y.Z）
+          QEMU_REF: ''
+          TARGETS: x86_64-softmmu,i386-softmmu,aarch64-softmmu,arm-softmmu
+        run: |
+          set -euo pipefail
+          chmod +x 'cpp/qemu/linux/latest/get_qemu.sh'
+          './cpp/qemu/linux/latest/get_qemu.sh'
+      - name: Show built version
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat _qemu_build/artifacts/VERSION.txt
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: qemu-linux-x64
+          path: |
+            source/_qemu_build/qemu-*-linux-x64.tar.gz
+            source/_qemu_build/qemu-*-linux-x64.tar.xz
+          if-no-files-found: error
+          retention-days: 14
