@@ -43,6 +43,7 @@
 | .github/workflows/cpp_ace_v_linux_latest.yml | cpp/ace_v/linux/latest | linux | latest | cpp/ace_v/linux/latest/get_ace_linux.sh |
 | .github/workflows/cpp_asio_v_linux_latest.yml | cpp/asio_v/linux/latest | linux | latest | cpp/asio_v/linux/latest/get_asio.sh |
 | .github/workflows/cpp_benchmark_linux_1_9_4.yml | cpp/benchmark/linux/1_9_4 | linux | 1_9_4 | cpp/benchmark/linux/1_9_4/get_benchmark_linux_1_9_4.sh |
+| .github/workflows/cpp_bochs_linux_latest.yml | cpp/bochs/linux/latest | linux | latest | cpp/bochs/linux/latest/get_bochs.sh |
 | .github/workflows/cpp_boost_v_linux_latest.yml | cpp/boost_v/linux/latest | linux | latest | cpp/boost_v/linux/latest/get_boost.sh |
 | .github/workflows/cpp_box64_linux_latest.yml | cpp/box64/linux/latest | linux | latest | cpp/box64/linux/latest/get_box64.sh |
 | .github/workflows/cpp_brpc_linux_0_9_7.yml | cpp/brpc/linux/0_9_7 | linux | 0_9_7 | cpp/brpc/linux/0_9_7/get_brpc_0_9_7.sh |
@@ -123,6 +124,7 @@
 | .github/workflows/cpp_protobuf_cpp_linux_3_6_1.yml | cpp/protobuf_cpp/linux/3_6_1 | linux | 3_6_1 | cpp/protobuf_cpp/linux/3_6_1/get_protobuf_cpp3_6_1.sh |
 | .github/workflows/cpp_protobuf_v_linux_latest.yml | cpp/protobuf_v/linux/latest | linux | latest | cpp/protobuf_v/linux/latest/get_protobuf.sh |
 | .github/workflows/cpp_pybind11_linux_2_13_6.yml | cpp/pybind11/linux/2_13_6 | linux | 2_13_6 | cpp/pybind11/linux/2_13_6/get_pybind11_linux_2_13_6.sh |
+| .github/workflows/cpp_qemu_linux_latest.yml | cpp/qemu/linux/latest | linux | latest | cpp/qemu/linux/latest/get_qemu.sh |
 | .github/workflows/cpp_re2_linux_2024_05_01.yml | cpp/re2/linux/2024_05_01 | linux | 2024_05_01 | cpp/re2/linux/2024_05_01/cpp_re2_linux_2024_05_01.sh |
 | .github/workflows/cpp_rest_rpc_v_linux_latest.yml | cpp/rest_rpc_v/linux/latest | linux | latest | cpp/rest_rpc_v/linux/latest/get_rest_rpc.sh |
 | .github/workflows/cpp_rocksdb_v_linux_latest.yml | cpp/rocksdb_v/linux/latest | linux | latest | cpp/rocksdb_v/linux/latest/get_rocksdb.sh |
