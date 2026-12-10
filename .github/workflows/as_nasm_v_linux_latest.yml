@@ -12,9 +12,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
+    # 22.04 的 glibc 2.35 覆盖面比 24.04 广，NASM 只要 C99，不需要更新的工具链
     runs-on: ubuntu-22.04
+    timeout-minutes: 120
     steps:
       - name: Clone matching private source branch
         env:
@@ -22,11 +28,31 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'as/nasm_v/linux/latest'
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
       - name: Execute source script
+        working-directory: source
+        shell: bash
+        env:
+          NASM_REF: nasm-3.02
+        run: |
+          set -euo pipefail
+          chmod +x 'as/nasm_v/linux/latest/get_nasm.sh'
+          './as/nasm_v/linux/latest/get_nasm.sh'
+      - name: Show built version
         working-directory: source
         shell: bash
         run: |
           set -euo pipefail
-          chmod +x -- 'as/nasm_v/linux/latest/get_nasm.sh'
-          './as/nasm_v/linux/latest/get_nasm.sh'
+          cat _nasm_build/artifacts/VERSION.txt
+          file _nasm_build/artifacts/bin/nasm _nasm_build/artifacts/bin/ndisasm
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: nasm-linux-x64
+          path: |
+            source/_nasm_build/nasm-linux-x64.tar.gz
+            source/_nasm_build/nasm-linux-x64.zip
+          if-no-files-found: error
+          retention-days: 14
