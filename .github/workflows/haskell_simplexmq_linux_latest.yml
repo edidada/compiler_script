@@ -1,0 +1,62 @@
+name: build haskell/simplexmq/linux/latest
+
+on:
+  push:
+    branches:
+      - 'haskell/simplexmq/linux/latest'
+  pull_request:
+    branches:
+      - 'haskell/simplexmq/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Free disk space
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo apt-get clean
+          df -h /
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'haskell/simplexmq/linux/latest/get_simplexmq.sh'
+          './haskell/simplexmq/linux/latest/get_simplexmq.sh'
+      - name: Show built version
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat _simplexmq_build/artifacts/VERSION.txt
+          ls -lh _simplexmq_build/artifacts/bin/
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: simplexmq-linux-x64
+          path: |
+            source/_simplexmq_build/simplexmq-*-linux-x64.tar.gz
+            source/_simplexmq_build/simplexmq-*-linux-x64.tar.xz
+          if-no-files-found: error
+          retention-days: 14
