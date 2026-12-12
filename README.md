@@ -170,6 +170,7 @@
 | .github/workflows/go_syncthing_v_linux_latest.yml | go/syncthing_v/linux/latest | linux | latest | go/syncthing_v/linux/latest/get_syncthing.sh |
 | .github/workflows/go_tinysql_v_linux_latest.yml | go/tinysql_v/linux/latest | linux | latest | go/tinysql_v/linux/latest/get_tinysql_linux.sh |
 | .github/workflows/go_vmvcc_v_linux_latest.yml | go/vmvcc_v/linux/latest | linux | latest | go/vmvcc_v/linux/latest/get_vmvcc.sh |
+| .github/workflows/haskell_simplex_chat_macos_latest.yml | haskell/simplex-chat/macos/latest | macos | latest | haskell/simplex-chat/macos/latest/get_simplex_chat_macos.sh |
 | .github/workflows/haskell_simplex_chat_linux_latest.yml | haskell/simplex-chat/linux/latest | linux | latest | haskell/simplex-chat/linux/latest/get_simplex_chat.sh |
 | .github/workflows/haskell_simplexmq_linux_latest.yml | haskell/simplexmq/linux/latest | linux | latest | haskell/simplexmq/linux/latest/get_simplexmq.sh |
 | .github/workflows/java_antlr_v_linux_latest.yml | java/antlr_v/linux/latest | linux | latest | java/antlr_v/linux/latest/get_java_antlr_linux.sh |
