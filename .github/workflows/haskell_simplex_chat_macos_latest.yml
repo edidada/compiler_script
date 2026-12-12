@@ -1,0 +1,69 @@
+name: build haskell/simplex-chat/macos/latest
+
+on:
+  push:
+    branches:
+      - 'haskell/simplex-chat/macos/latest'
+  pull_request:
+    branches:
+      - 'haskell/simplex-chat/macos/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 350
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Show toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcode-select -p
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+          uname -m
+          df -h /
+      - name: Setup Haskell
+        uses: haskell-actions/setup@v2
+        id: setup-haskell
+        with:
+          ghc-version: '9.6.3'
+          cabal-version: '3.10.2.0'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'haskell/simplex-chat/macos/latest/get_simplex_chat_macos.sh'
+          './haskell/simplex-chat/macos/latest/get_simplex_chat_macos.sh'
+      - name: Show built version
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat _simplex_chat_macos_build/artifacts/VERSION.txt
+          ls -lh _simplex_chat_macos_build/artifacts/bin/
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: simplex-chat-macos-arm64
+          path: |
+            source/_simplex_chat_macos_build/simplex-chat-*-macos-arm64.tar.gz
+          if-no-files-found: error
+          retention-days: 14
