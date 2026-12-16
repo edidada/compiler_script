@@ -1,0 +1,56 @@
+name: build rust/rscode/linux/latest
+on:
+  push:            { branches: ['rust/rscode/linux/latest'] }
+  pull_request:    { branches: ['rust/rscode/linux/latest'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Show runner toolchain
+        run: |
+          set -euo pipefail
+          uname -a
+          cat /etc/os-release
+          echo "cpus=$(nproc)"
+          free -h
+          df -h /
+          gcc --version | head -1
+          python3 --version
+      - name: Checkout workflow repo
+        uses: actions/checkout@v4
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Setup Bun 1.4.5
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'rust/rscode/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          chmod +x 'rust/rscode/linux/latest/get_rscode.sh'
+          './rust/rscode/linux/latest/get_rscode.sh'
+      - name: Upload built packages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rscode-linux-x64
+          path: source/_rscode_build/artifacts/*
+          if-no-files-found: error

@@ -314,6 +314,7 @@
 | .github/workflows/rust_rue_v_linux_latest.yml | rust/rue_v/linux/latest | linux | latest | rust/rue_v/linux/latest/get_rue.sh |
 | .github/workflows/rust_rust_linux_1_80_0.yml | rust/rust/linux/1_80_0 | linux | 1_80_0 | rust/rust/linux/1_80_0/get_rust_1_80_0.sh |
 | .github/workflows/rust_rust_linux_1_91_0.yml | rust/rust/linux/1_91_0 | linux | 1_91_0 | rust/rust/linux/1_91_0/get_rust_1_91_0.sh |
+| .github/workflows/rust_rscode_linux_latest.yml | rust/rscode/linux/latest | linux | latest | rust/rscode/linux/latest/get_rscode.sh |
 | .github/workflows/rust_serde_linux_1_0_229.yml | rust/serde/linux/1_0_229 | linux | 1_0_229 | rust/serde/linux/1_0_229/get_rust.sh |
 | .github/workflows/rust_serde_linux_latest.yml | rust/serde/linux/latest | linux | latest | rust/serde/linux/latest/get_rust.sh |
 | .github/workflows/rust_serde_macos_1_0_229.yml | rust/serde/macos/1_0_229 | macos | 1_0_229 | rust/serde/macos/1_0_229/get_rust.sh |
