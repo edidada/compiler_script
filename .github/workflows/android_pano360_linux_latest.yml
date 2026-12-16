@@ -1,0 +1,63 @@
+name: build android/pano360/linux/latest
+
+on:
+  push:
+    branches:
+      - 'android/pano360/linux/latest'
+  pull_request:
+    branches:
+      - 'android/pano360/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          uname -a
+          nproc
+          df -h /
+      - name: Setup Java 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'android/pano360/linux/latest/get_pano360.sh'
+          './android/pano360/linux/latest/get_pano360.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: pano360-aar
+          path: |
+            source/_pano360_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
