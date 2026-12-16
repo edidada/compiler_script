@@ -1,0 +1,40 @@
+name: build android/ijkplayer/linux/latest
+on:
+  push:            { branches: ['android/ijkplayer/linux/latest'] }
+  pull_request:    { branches: ['android/ijkplayer/linux/latest'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    steps:
+      - name: Show runner toolchain
+        run: |
+          set -euo pipefail
+          uname -a
+          nproc
+          df -h /
+      - name: Checkout workflow repo
+        uses: actions/checkout@v4
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'android/ijkplayer/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        run: |
+          set -euo pipefail
+          chmod +x 'android/ijkplayer/linux/latest/get_ijkplayer.sh'
+          './android/ijkplayer/linux/latest/get_ijkplayer.sh'
+      - name: Upload built packages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ijkplayer-android-arm64
+          path: source/_ijkplayer_build/artifacts/*
+          if-no-files-found: error
