@@ -216,6 +216,7 @@
 | .github/workflows/java_thingsboard_v_linux_latest.yml | java/thingsboard_v/linux/latest | linux | latest | java/thingsboard_v/linux/latest/get_thingsboard.sh |
 | .github/workflows/java_tomcat_v_linux_9.yml | java/tomcat_v/linux/9 | linux | 9 | java/tomcat_v/linux/9/get_tomcat.sh<br>java/tomcat_v/linux/9/get_tomcat9.sh |
 | .github/workflows/java_vertx_v_linux_latest.yml | java/vertx_v/linux/latest | linux | latest | java/vertx_v/linux/latest/get_vertx.sh |
+| .github/workflows/javascript_three_js_linux_latest.yml | javascript/three_js/linux/latest | linux | latest | javascript/three_js/linux/latest/get_threejs.sh |
 | .github/workflows/kotlin_heliberboard_android_latest.yml | kotlin/heliberboard/android/latest | android | latest | kotlin/heliberboard/android/latest/build_heliberboard.sh |
 | .github/workflows/lua_kong_v_linux_latest.yml | lua/kong_v/linux/latest | linux | latest | lua/kong_v/linux/latest/get_kong.sh |
 | .github/workflows/python_agy_remote_linux_latest.yml | python/agy_remote/linux/latest | linux | latest | python/agy_remote/linux/latest/get_agy_remote.sh |
