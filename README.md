@@ -105,6 +105,7 @@
 | .github/workflows/cpp_mflashkv_linux_latest.yml | cpp/mflashkv/linux/latest | linux | latest | cpp/mflashkv/linux/latest/get_mflashkv.sh |
 | .github/workflows/cpp_miniob_linux_2_1_12.yml | cpp/miniob/linux/2_1_12 | linux | 2_1_12 | cpp/miniob/linux/2_1_12/get_miniob_2_1_12.sh |
 | .github/workflows/cpp_miniob_linux_latest.yml | cpp/miniob/linux/latest | linux | latest | cpp/miniob/linux/latest/get_miniob.sh |
+| .github/workflows/cpp_mnn_linux_latest.yml | cpp/mnn/linux/latest | linux | latest | cpp/mnn/linux/latest/get_mnn.sh |
 | .github/workflows/cpp_muduo_v_linux_2_0_3.yml | cpp/muduo_v/linux/2_0_3 | linux | 2_0_3 | cpp/muduo_v/linux/2_0_3/get_muduo2_0_3.sh |
 | .github/workflows/cpp_muduo_v_linux_latest.yml | cpp/muduo_v/linux/latest | linux | latest | cpp/muduo_v/linux/latest/get_muduo.sh |
 | .github/workflows/cpp_mysql_v_linux_8.yml | cpp/mysql_v/linux/8 | linux | 8 | cpp/mysql_v/linux/8/get_mysql8.sh |
