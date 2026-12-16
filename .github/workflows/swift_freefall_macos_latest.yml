@@ -1,0 +1,43 @@
+name: build swift/freefall/macos/latest
+on:
+  push:            { branches: ['swift/freefall/macos/latest'] }
+  pull_request:    { branches: ['swift/freefall/macos/latest'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - name: Show runner toolchain
+        run: |
+          set -euo pipefail
+          uname -a
+          sw_vers
+          echo "cpus=$(sysctl -n hw.ncpu 2>/dev/null || nproc)"
+          swift --version
+          python3 --version
+          xcodebuild -version
+      - name: Checkout workflow repo
+        uses: actions/checkout@v4
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'swift/freefall/macos/latest'
+      - name: Execute source script
+        working-directory: source
+        run: |
+          set -euo pipefail
+          chmod +x 'swift/freefall/macos/latest/get_freefall.sh'
+          './swift/freefall/macos/latest/get_freefall.sh'
+      - name: Upload built packages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: freefall-macos
+          path: source/_freefall_build/artifacts/*
+          if-no-files-found: error

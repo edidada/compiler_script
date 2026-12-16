@@ -333,6 +333,7 @@
 | .github/workflows/scala_kafka_v_linux_3_4_0.yml | scala/kafka_v/linux/3_4_0 | linux | 3_4_0 | scala/kafka_v/linux/3_4_0/get_kafka3_4_0.sh |
 | .github/workflows/scala_kafka_v_linux_latest.yml | scala/kafka_v/linux/latest | linux | latest | scala/kafka_v/linux/latest/get_kafka.sh |
 | .github/workflows/scala_spark_linux_3_4_0.yml | scala/spark/linux/3_4_0 | linux | 3_4_0 | scala/spark/linux/3_4_0/get_spark.sh |
+| .github/workflows/swift_freefall_macos_latest.yml | swift/freefall/macos/latest | macos | latest | swift/freefall/macos/latest/get_freefall.sh |
 | .github/workflows/swift_gpuimage2_macos_latest.yml | swift/gpuimage2/macos/latest | macos | latest | swift/gpuimage2/macos/latest/get_gpuimage2.sh |
 | .github/workflows/swift_gpuimage3_macos_latest.yml | swift/gpuimage3/macos/latest | macos | latest | swift/gpuimage3/macos/latest/get_gpuimage3.sh |
 | .github/workflows/ts_opencode_linux_1_2_27.yml | ts/opencode/linux/1_2_27 | linux | 1_2_27 | ts/opencode/linux/1_2_27/get_opencode_1_2_27.sh |
