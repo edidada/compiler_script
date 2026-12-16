@@ -7,6 +7,10 @@
 | Workflow YAML | 软件（分支） | OS | 版本 | 源脚本 |
 | --- | --- | --- | --- | --- |
 | .github/workflows/android_android_gpuimage_linux_latest.yml | android/android_gpuimage/linux/latest | linux | latest | android/android_gpuimage/linux/latest/get_android_gpuimage.sh |
+| .github/workflows/android_android_gpuimage_plus_linux_latest.yml | android/android_gpuimage_plus/linux/latest | linux | latest | android/android_gpuimage_plus/linux/latest/get_android_gpuimage_plus.sh |
+| .github/workflows/android_md360player_linux_latest.yml | android/md360player/linux/latest | linux | latest | android/md360player/linux/latest/get_md360player.sh |
+| .github/workflows/android_pano360_linux_latest.yml | android/pano360/linux/latest | linux | latest | android/pano360/linux/latest/get_pano360.sh |
+| .github/workflows/android_spectaculum_linux_latest.yml | android/spectaculum/linux/latest | linux | latest | android/spectaculum/linux/latest/get_spectaculum.sh |
 | .github/workflows/as_nasm_v_linux_latest.yml | as/nasm_v/linux/latest | linux | latest | as/nasm_v/linux/latest/get_nasm.sh |
 | .github/workflows/c_coreutils_v_linux_latest.yml | c/coreutils_v/linux/latest | linux | latest | c/coreutils_v/linux/latest/get_coreutils.sh |
 | .github/workflows/c_cowgol_v_linux_latest.yml | c/cowgol_v/linux/latest | linux | latest | c/cowgol_v/linux/latest/get_cowgol.sh |
@@ -224,9 +228,14 @@
 | .github/workflows/java_thingsboard_v_linux_latest.yml | java/thingsboard_v/linux/latest | linux | latest | java/thingsboard_v/linux/latest/get_thingsboard.sh |
 | .github/workflows/java_tomcat_v_linux_9.yml | java/tomcat_v/linux/9 | linux | 9 | java/tomcat_v/linux/9/get_tomcat.sh<br>java/tomcat_v/linux/9/get_tomcat9.sh |
 | .github/workflows/java_vertx_v_linux_latest.yml | java/vertx_v/linux/latest | linux | latest | java/vertx_v/linux/latest/get_vertx.sh |
+| .github/workflows/javascript_egjs_view360_linux_latest.yml | javascript/egjs_view360/linux/latest | linux | latest | javascript/egjs_view360/linux/latest/get_egjs_view360.sh |
+| .github/workflows/javascript_marzipano_linux_latest.yml | javascript/marzipano/linux/latest | linux | latest | javascript/marzipano/linux/latest/get_marzipano.sh |
+| .github/workflows/javascript_pannellum_linux_latest.yml | javascript/pannellum/linux/latest | linux | latest | javascript/pannellum/linux/latest/get_pannellum.sh |
+| .github/workflows/javascript_photo_sphere_viewer_linux_latest.yml | javascript/photo_sphere_viewer/linux/latest | linux | latest | javascript/photo_sphere_viewer/linux/latest/get_photo_sphere_viewer.sh |
 | .github/workflows/javascript_three_js_linux_latest.yml | javascript/three_js/linux/latest | linux | latest | javascript/three_js/linux/latest/get_threejs.sh |
 | .github/workflows/kotlin_heliberboard_android_latest.yml | kotlin/heliberboard/android/latest | android | latest | kotlin/heliberboard/android/latest/build_heliberboard.sh |
 | .github/workflows/lua_kong_v_linux_latest.yml | lua/kong_v/linux/latest | linux | latest | lua/kong_v/linux/latest/get_kong.sh |
+| .github/workflows/objc_gpuimage_macos_latest.yml | objc/gpuimage/macos/latest | macos | latest | objc/gpuimage/macos/latest/get_gpuimage.sh |
 | .github/workflows/python_3ddfa_v2_linux_latest.yml | python/3ddfa_v2/linux/latest | linux | latest | python/3ddfa_v2/linux/latest/get_3ddfa_v2.sh |
 | .github/workflows/python_agy_remote_linux_latest.yml | python/agy_remote/linux/latest | linux | latest | python/agy_remote/linux/latest/get_agy_remote.sh |
 | .github/workflows/python_apache_hugegraph_ai_linux_latest.yml | python/apache_hugegraph_ai/linux/latest | linux | latest | python/apache_hugegraph_ai/linux/latest/get_apache_hugegraph_ai.sh |
@@ -324,6 +333,7 @@
 | .github/workflows/scala_kafka_v_linux_latest.yml | scala/kafka_v/linux/latest | linux | latest | scala/kafka_v/linux/latest/get_kafka.sh |
 | .github/workflows/scala_spark_linux_3_4_0.yml | scala/spark/linux/3_4_0 | linux | 3_4_0 | scala/spark/linux/3_4_0/get_spark.sh |
 | .github/workflows/swift_gpuimage2_macos_latest.yml | swift/gpuimage2/macos/latest | macos | latest | swift/gpuimage2/macos/latest/get_gpuimage2.sh |
+| .github/workflows/swift_gpuimage3_macos_latest.yml | swift/gpuimage3/macos/latest | macos | latest | swift/gpuimage3/macos/latest/get_gpuimage3.sh |
 | .github/workflows/ts_opencode_linux_1_2_27.yml | ts/opencode/linux/1_2_27 | linux | 1_2_27 | ts/opencode/linux/1_2_27/get_opencode_1_2_27.sh |
 | .github/workflows/ts_vscode_linux_latest.yml | ts/vscode/linux/latest | linux | latest | ts/vscode/linux/latest/get_vscode.sh |
 | .github/workflows/ts_vscode_macos_latest.yml | ts/vscode/macos/latest | macos | latest | ts/vscode/macos/latest/get_vscode.sh |
