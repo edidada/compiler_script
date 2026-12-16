@@ -1,0 +1,55 @@
+name: build cpp/libfacedetection/linux/latest
+
+on:
+  push:
+    branches:
+      - 'cpp/libfacedetection/linux/latest'
+  pull_request:
+    branches:
+      - 'cpp/libfacedetection/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,3p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)  nproc: $(nproc)"
+          df -h /
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'cpp/libfacedetection/linux/latest/get_libfacedetection.sh'
+          './cpp/libfacedetection/linux/latest/get_libfacedetection.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: libfacedetection-linux-x64
+          path: |
+            source/_libfacedetection_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14

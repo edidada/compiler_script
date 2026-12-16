@@ -90,6 +90,7 @@
 | .github/workflows/cpp_infinity_v_linux_latest.yml | cpp/infinity_v/linux/latest | linux | latest | cpp/infinity_v/linux/latest/get_infinity_ubuntu22.sh<br>cpp/infinity_v/linux/latest/get_infinity.sh |
 | .github/workflows/cpp_jsoncpp_linux_1_9_6.yml | cpp/jsoncpp/linux/1_9_6 | linux | 1_9_6 | cpp/jsoncpp/linux/1_9_6/get_jsoncpp_linux_1_9_6.sh |
 | .github/workflows/cpp_kaldi_v_linux_latest.yml | cpp/kaldi_v/linux/latest | linux | latest | cpp/kaldi_v/linux/latest/get_kaldi.sh |
+| .github/workflows/cpp_libfacedetection_linux_latest.yml | cpp/libfacedetection/linux/latest | linux | latest | cpp/libfacedetection/linux/latest/get_libfacedetection.sh |
 | .github/workflows/cpp_libfilezilla_macos_latest.yml | cpp/libfilezilla/macos/latest | macos | latest | cpp/libfilezilla/macos/latest/get_libfilezilla_mac.sh |
 | .github/workflows/cpp_libfilezilla_v_linux_latest.yml | cpp/libfilezilla_v/linux/latest | linux | latest | cpp/libfilezilla_v/linux/latest/get_libfilezilla_linux.sh |
 | .github/workflows/cpp_libfirm_linux_1_22_0.yml | cpp/libfirm/linux/1_22_0 | linux | 1_22_0 | cpp/libfirm/linux/1_22_0/get_libfirm.sh |
