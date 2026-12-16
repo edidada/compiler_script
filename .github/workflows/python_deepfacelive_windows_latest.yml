@@ -1,0 +1,41 @@
+name: build python/deepfacelive/windows/latest
+on:
+  push:            { branches: ['python/deepfacelive/windows/latest'] }
+  pull_request:    { branches: ['python/deepfacelive/windows/latest'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 300
+    steps:
+      - name: Show runner toolchain
+        shell: pwsh
+        run: |
+          Get-ComputerInfo | Select-Object WindowsProductName, WindowsVersion, OsHardwareAbstractionLayer
+          python --version
+          Get-PSDrive C | Select-Object Used, Free
+      - name: Checkout workflow repo
+        uses: actions/checkout@v4
+      - name: Clone matching private source branch
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$env:GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'python/deepfacelive/windows/latest'
+      - name: Execute source script
+        shell: bash
+        working-directory: source
+        run: |
+          set -euo pipefail
+          chmod +x 'python/deepfacelive/windows/latest/get_deepfacelive.sh'
+          './python/deepfacelive/windows/latest/get_deepfacelive.sh'
+      - name: Upload built packages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deepfacelive-windows
+          path: source/_deepfacelive_build/artifacts/*
+          if-no-files-found: error

@@ -242,6 +242,7 @@
 | .github/workflows/python_apache_hugegraph_ai_linux_latest.yml | python/apache_hugegraph_ai/linux/latest | linux | latest | python/apache_hugegraph_ai/linux/latest/get_apache_hugegraph_ai.sh |
 | .github/workflows/python_areno_linux_latest.yml | python/areno/linux/latest | linux | latest | python/areno/linux/latest/get_areno.sh |
 | .github/workflows/python_conan_v_linux_latest.yml | python/conan_v/linux/latest | linux | latest | python/conan_v/linux/latest/get_conan.sh |
+| .github/workflows/python_deepfacelive_windows_latest.yml | python/deepfacelive/windows/latest | windows | latest | python/deepfacelive/windows/latest/get_deepfacelive.sh |
 | .github/workflows/python_faust_linux_latest.yml | python/faust/linux/latest | linux | latest | python/faust/linux/latest/get_faust.sh |
 | .github/workflows/python_lookout_linux_latest.yml | python/lookout/linux/latest | linux | latest | python/lookout/linux/latest/get_lookout.sh |
 | .github/workflows/python_patroni_linux_4_0_0.yml | python/patroni/linux/4_0_0 | linux | 4_0_0 | python/patroni/linux/4_0_0/get_patroni_4_0_0.sh |
