@@ -9,6 +9,7 @@
 | .github/workflows/android_android_gpuimage_linux_latest.yml | android/android_gpuimage/linux/latest | linux | latest | android/android_gpuimage/linux/latest/get_android_gpuimage.sh |
 | .github/workflows/android_android_gpuimage_plus_linux_latest.yml | android/android_gpuimage_plus/linux/latest | linux | latest | android/android_gpuimage_plus/linux/latest/get_android_gpuimage_plus.sh |
 | .github/workflows/android_gvr_android_sdk_linux_latest.yml | android/gvr_android_sdk/linux/latest | linux | latest | android/gvr_android_sdk/linux/latest/get_gvr_android_sdk.sh |
+| .github/workflows/android_ijkplayer_linux_latest.yml | android/ijkplayer/linux/latest | linux | latest | android/ijkplayer/linux/latest/get_ijkplayer.sh |
 | .github/workflows/android_md360player_linux_latest.yml | android/md360player/linux/latest | linux | latest | android/md360player/linux/latest/get_md360player.sh |
 | .github/workflows/android_media3_linux_latest.yml | android/media3/linux/latest | linux | latest | android/media3/linux/latest/get_media3.sh |
 | .github/workflows/android_pano360_linux_latest.yml | android/pano360/linux/latest | linux | latest | android/pano360/linux/latest/get_pano360.sh |
