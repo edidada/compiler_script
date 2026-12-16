@@ -106,6 +106,7 @@
 | .github/workflows/cpp_muduo_v_linux_latest.yml | cpp/muduo_v/linux/latest | linux | latest | cpp/muduo_v/linux/latest/get_muduo.sh |
 | .github/workflows/cpp_mysql_v_linux_8.yml | cpp/mysql_v/linux/8 | linux | 8 | cpp/mysql_v/linux/8/get_mysql8.sh |
 | .github/workflows/cpp_mysql_v_linux_latest.yml | cpp/mysql_v/linux/latest | linux | latest | cpp/mysql_v/linux/latest/get_mysql.sh |
+| .github/workflows/cpp_ncnn_linux_latest.yml | cpp/ncnn/linux/latest | linux | latest | cpp/ncnn/linux/latest/get_ncnn.sh |
 | .github/workflows/cpp_ninja_v_linux_latest.yml | cpp/ninja_v/linux/latest | linux | latest | cpp/ninja_v/linux/latest/get_ninja.sh |
 | .github/workflows/cpp_occt_v_linux_latest.yml | cpp/occt_v/linux/latest | linux | latest | cpp/occt_v/linux/latest/get_occt_linux.sh |
 | .github/workflows/cpp_octave_linux_11_1_0.yml | cpp/octave/linux/11_1_0 | linux | 11_1_0 | cpp/octave/linux/11_1_0/get_octave_11_1_0.sh |
