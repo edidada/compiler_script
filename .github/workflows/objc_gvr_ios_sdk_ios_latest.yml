@@ -1,0 +1,41 @@
+name: build objc/gvr_ios_sdk/ios/latest
+on:
+  push:            { branches: ['objc/gvr_ios_sdk/ios/latest'] }
+  pull_request:    { branches: ['objc/gvr_ios_sdk/ios/latest'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 150
+    steps:
+      - name: Show runner toolchain
+        run: |
+          set -euo pipefail
+          uname -a
+          echo "cpus=$(sysctl -n hw.ncpu 2>/dev/null || nproc)"
+          xcodebuild -version
+          df -h /
+      - name: Checkout workflow repo
+        uses: actions/checkout@v4
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'objc/gvr_ios_sdk/ios/latest'
+      - name: Execute source script
+        working-directory: source
+        run: |
+          set -euo pipefail
+          chmod +x 'objc/gvr_ios_sdk/ios/latest/get_gvr_ios_sdk.sh'
+          './objc/gvr_ios_sdk/ios/latest/get_gvr_ios_sdk.sh'
+      - name: Upload built packages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gvr-ios-sdk-app
+          path: source/_gvr_ios_sdk_build/artifacts/*
+          if-no-files-found: error

@@ -237,6 +237,7 @@
 | .github/workflows/kotlin_heliberboard_android_latest.yml | kotlin/heliberboard/android/latest | android | latest | kotlin/heliberboard/android/latest/build_heliberboard.sh |
 | .github/workflows/lua_kong_v_linux_latest.yml | lua/kong_v/linux/latest | linux | latest | lua/kong_v/linux/latest/get_kong.sh |
 | .github/workflows/objc_gpuimage_macos_latest.yml | objc/gpuimage/macos/latest | macos | latest | objc/gpuimage/macos/latest/get_gpuimage.sh |
+| .github/workflows/objc_gvr_ios_sdk_ios_latest.yml | objc/gvr_ios_sdk/ios/latest | ios | latest | objc/gvr_ios_sdk/ios/latest/get_gvr_ios_sdk.sh |
 | .github/workflows/python_3ddfa_v2_linux_latest.yml | python/3ddfa_v2/linux/latest | linux | latest | python/3ddfa_v2/linux/latest/get_3ddfa_v2.sh |
 | .github/workflows/python_agy_remote_linux_latest.yml | python/agy_remote/linux/latest | linux | latest | python/agy_remote/linux/latest/get_agy_remote.sh |
 | .github/workflows/python_apache_hugegraph_ai_linux_latest.yml | python/apache_hugegraph_ai/linux/latest | linux | latest | python/apache_hugegraph_ai/linux/latest/get_apache_hugegraph_ai.sh |
