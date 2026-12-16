@@ -128,6 +128,7 @@
 | .github/workflows/cpp_re2_linux_2024_05_01.yml | cpp/re2/linux/2024_05_01 | linux | 2024_05_01 | cpp/re2/linux/2024_05_01/cpp_re2_linux_2024_05_01.sh |
 | .github/workflows/cpp_rest_rpc_v_linux_latest.yml | cpp/rest_rpc_v/linux/latest | linux | latest | cpp/rest_rpc_v/linux/latest/get_rest_rpc.sh |
 | .github/workflows/cpp_rocksdb_v_linux_latest.yml | cpp/rocksdb_v/linux/latest | linux | latest | cpp/rocksdb_v/linux/latest/get_rocksdb.sh |
+| .github/workflows/cpp_seetaface2_linux_latest.yml | cpp/seetaface2/linux/latest | linux | latest | cpp/seetaface2/linux/latest/get_seetaface2.sh |
 | .github/workflows/cpp_skia_v_linux_latest.yml | cpp/skia_v/linux/latest | linux | latest | cpp/skia_v/linux/latest/get_skia.sh |
 | .github/workflows/cpp_sqlpp11_v_linux_latest.yml | cpp/sqlpp11_v/linux/latest | linux | latest | cpp/sqlpp11_v/linux/latest/get_sqlpp11_linux.sh |
 | .github/workflows/cpp_squid_v_linux_latest.yml | cpp/squid_v/linux/latest | linux | latest | cpp/squid_v/linux/latest/get_squid_linux.sh |
