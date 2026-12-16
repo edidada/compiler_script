@@ -322,6 +322,7 @@
 | .github/workflows/scala_kafka_v_linux_3_4_0.yml | scala/kafka_v/linux/3_4_0 | linux | 3_4_0 | scala/kafka_v/linux/3_4_0/get_kafka3_4_0.sh |
 | .github/workflows/scala_kafka_v_linux_latest.yml | scala/kafka_v/linux/latest | linux | latest | scala/kafka_v/linux/latest/get_kafka.sh |
 | .github/workflows/scala_spark_linux_3_4_0.yml | scala/spark/linux/3_4_0 | linux | 3_4_0 | scala/spark/linux/3_4_0/get_spark.sh |
+| .github/workflows/swift_gpuimage2_macos_latest.yml | swift/gpuimage2/macos/latest | macos | latest | swift/gpuimage2/macos/latest/get_gpuimage2.sh |
 | .github/workflows/ts_opencode_linux_1_2_27.yml | ts/opencode/linux/1_2_27 | linux | 1_2_27 | ts/opencode/linux/1_2_27/get_opencode_1_2_27.sh |
 | .github/workflows/ts_vscode_linux_latest.yml | ts/vscode/linux/latest | linux | latest | ts/vscode/linux/latest/get_vscode.sh |
 | .github/workflows/ts_vscode_macos_latest.yml | ts/vscode/macos/latest | macos | latest | ts/vscode/macos/latest/get_vscode.sh |
