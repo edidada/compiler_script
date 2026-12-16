@@ -6,6 +6,7 @@
 
 | Workflow YAML | 软件（分支） | OS | 版本 | 源脚本 |
 | --- | --- | --- | --- | --- |
+| .github/workflows/android_spectaculum_linux_latest.yml | android/spectaculum/linux/latest | linux | latest | android/spectaculum/linux/latest/get_spectaculum.sh |
 | .github/workflows/as_nasm_v_linux_latest.yml | as/nasm_v/linux/latest | linux | latest | as/nasm_v/linux/latest/get_nasm.sh |
 | .github/workflows/c_coreutils_v_linux_latest.yml | c/coreutils_v/linux/latest | linux | latest | c/coreutils_v/linux/latest/get_coreutils.sh |
 | .github/workflows/c_cowgol_v_linux_latest.yml | c/cowgol_v/linux/latest | linux | latest | c/cowgol_v/linux/latest/get_cowgol.sh |
