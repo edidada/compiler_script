@@ -1,0 +1,58 @@
+name: build python/agy_remote/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/agy_remote/linux/latest'
+  pull_request:
+    branches:
+      - 'python/agy_remote/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # agy-remote（https://github.com/ollisulopuisto/agy-remote，PyPI: agy-remote）
+    # = Antigravity CLI 的移动远程 Web 控制器 / PWA，纯 Python 包 + vendored 前端静态资源，
+    # 构建后端 uv_build；上游 release.yml 的做法就是 checkout 后 `uv build`。
+    # 脚本默认构建 main（版本 26.9.5.115，上游 tag 停在 v26.09.04.111 落后于 main），
+    # 产物为 agy_remote-<ver>-py3-none-any.whl 与同名 sdist tar.gz。
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,4p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)  nproc: $(nproc)"
+          python3 --version
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/agy_remote/linux/latest/get_agy_remote.sh'
+          './python/agy_remote/linux/latest/get_agy_remote.sh'
+      - name: Upload built dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: agy-remote-linux-dist
+          path: |
+            source/_agy_remote_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14

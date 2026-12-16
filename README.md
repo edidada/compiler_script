@@ -218,6 +218,7 @@
 | .github/workflows/java_vertx_v_linux_latest.yml | java/vertx_v/linux/latest | linux | latest | java/vertx_v/linux/latest/get_vertx.sh |
 | .github/workflows/kotlin_heliberboard_android_latest.yml | kotlin/heliberboard/android/latest | android | latest | kotlin/heliberboard/android/latest/build_heliberboard.sh |
 | .github/workflows/lua_kong_v_linux_latest.yml | lua/kong_v/linux/latest | linux | latest | lua/kong_v/linux/latest/get_kong.sh |
+| .github/workflows/python_agy_remote_linux_latest.yml | python/agy_remote/linux/latest | linux | latest | python/agy_remote/linux/latest/get_agy_remote.sh |
 | .github/workflows/python_apache_hugegraph_ai_linux_latest.yml | python/apache_hugegraph_ai/linux/latest | linux | latest | python/apache_hugegraph_ai/linux/latest/get_apache_hugegraph_ai.sh |
 | .github/workflows/python_areno_linux_latest.yml | python/areno/linux/latest | linux | latest | python/areno/linux/latest/get_areno.sh |
 | .github/workflows/python_conan_v_linux_latest.yml | python/conan_v/linux/latest | linux | latest | python/conan_v/linux/latest/get_conan.sh |
