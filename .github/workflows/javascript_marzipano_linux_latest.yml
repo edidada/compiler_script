@@ -1,0 +1,58 @@
+name: build javascript/marzipano/linux/latest
+
+on:
+  push:
+    branches:
+      - 'javascript/marzipano/linux/latest'
+  pull_request:
+    branches:
+      - 'javascript/marzipano/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,3p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)  nproc: $(nproc)"
+          df -h /
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'javascript/marzipano/linux/latest/get_marzipano.sh'
+          './javascript/marzipano/linux/latest/get_marzipano.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: marzipano-linux-dist
+          path: |
+            source/_marzipano_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
