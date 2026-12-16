@@ -65,6 +65,7 @@
 | .github/workflows/cpp_crow_v_linux_latest.yml | cpp/crow_v/linux/latest | linux | latest | cpp/crow_v/linux/latest/get_crow.sh |
 | .github/workflows/cpp_curl_v_linux_latest.yml | cpp/curl_v/linux/latest | linux | latest | cpp/curl_v/linux/latest/get_curl_cmake.sh<br>cpp/curl_v/linux/latest/get_curl.sh |
 | .github/workflows/cpp_date_linux_3_0_1.yml | cpp/date/linux/3_0_1 | linux | 3_0_1 | cpp/date/linux/3_0_1/get_date3_0_1_linux.sh |
+| .github/workflows/cpp_dlib_linux_latest.yml | cpp/dlib/linux/latest | linux | latest | cpp/dlib/linux/latest/get_dlib.sh |
 | .github/workflows/cpp_doxygen_linux_1_14_0.yml | cpp/doxygen/linux/1_14_0 | linux | 1_14_0 | cpp/doxygen/linux/1_14_0/get_doxygen_1_14_0_linux.sh |
 | .github/workflows/cpp_drogon_v_linux_latest.yml | cpp/drogon_v/linux/latest | linux | latest | cpp/drogon_v/linux/latest/get_drogon_linux.sh |
 | .github/workflows/cpp_duckdb_linux_1_4_3.yml | cpp/duckdb/linux/1_4_3 | linux | 1_4_3 | cpp/duckdb/linux/1_4_3/get_duckdb.sh |
