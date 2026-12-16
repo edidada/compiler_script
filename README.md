@@ -132,6 +132,7 @@
 | .github/workflows/cpp_sqlpp11_v_linux_latest.yml | cpp/sqlpp11_v/linux/latest | linux | latest | cpp/sqlpp11_v/linux/latest/get_sqlpp11_linux.sh |
 | .github/workflows/cpp_squid_v_linux_latest.yml | cpp/squid_v/linux/latest | linux | latest | cpp/squid_v/linux/latest/get_squid_linux.sh |
 | .github/workflows/cpp_starrocks_linux_3_5_20.yml | cpp/starrocks/linux/3_5_20 | linux | 3_5_20 | cpp/starrocks/linux/3_5_20/get_starrocks_3_5_20.sh |
+| .github/workflows/cpp_sview_linux_latest.yml | cpp/sview/linux/latest | linux | latest | cpp/sview/linux/latest/get_sview.sh |
 | .github/workflows/cpp_tars_v_linux_latest.yml | cpp/tars_v/linux/latest | linux | latest | cpp/tars_v/linux/latest/get_tars.sh |
 | .github/workflows/cpp_tbb_linux_2022_2_0.yml | cpp/tbb/linux/2022_2_0 | linux | 2022_2_0 | cpp/tbb/linux/2022_2_0/get_tbb2022_2_0_linux.sh |
 | .github/workflows/cpp_telegram_macos_latest.yml | cpp/telegram/macos/latest | macos | latest | cpp/telegram/macos/latest/get_telegram_mac.sh |
