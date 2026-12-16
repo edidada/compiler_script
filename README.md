@@ -82,6 +82,7 @@
 | .github/workflows/cpp_googletest_linux_1_10_0.yml | cpp/googletest/linux/1_10_0 | linux | 1_10_0 | cpp/googletest/linux/1_10_0/get_googletest_linux_1_10_0.sh |
 | .github/workflows/cpp_googletest_linux_1_11_0.yml | cpp/googletest/linux/1_11_0 | linux | 1_11_0 | cpp/googletest/linux/1_11_0/get_googletest_linux_1_11_0.sh |
 | .github/workflows/cpp_googletest_linux_1_17_0.yml | cpp/googletest/linux/1_17_0 | linux | 1_17_0 | cpp/googletest/linux/1_17_0/get_googletest_linux_1_17_0.sh |
+| .github/workflows/cpp_gpupixel_linux_latest.yml | cpp/gpupixel/linux/latest | linux | latest | cpp/gpupixel/linux/latest/get_gpupixel.sh |
 | .github/workflows/cpp_grpc_linux_1_28_1.yml | cpp/grpc/linux/1_28_1 | linux | 1_28_1 | cpp/grpc/linux/1_28_1/get_grpc1_28_1_linux.sh |
 | .github/workflows/cpp_handy_v_linux_latest.yml | cpp/handy_v/linux/latest | linux | latest | cpp/handy_v/linux/latest/get_handy.sh |
 | .github/workflows/cpp_handy_v_macos_latest.yml | cpp/handy_v/macos/latest | macos | latest | cpp/handy_v/macos/latest/get_handy_macos.sh |
