@@ -1,0 +1,88 @@
+name: build python/torchtpu/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/torchtpu/linux/latest'
+  pull_request:
+    branches:
+      - 'python/torchtpu/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # TorchTPU（google-pytorch/torch_tpu）= PyTorch 的 TPU 原生后端，Bazel + XLA/MLIR 工程，
+    # 产物是 pip wheel（torch_tpu-<ver>-cp312-cp312-manylinux_2_31_x86_64.whl）。
+    #
+    # 上游 CI 跑在 Google 自有 16 核 runner + ml-build 容器 + 私有 RBE 远程执行上。
+    # 这里只能用 GitHub 托管 runner（4 vCPU / 16 GB / 小盘），所以：
+    #   1. 先 free-disk-space 清出磁盘 + 建 swap（LLVM/MLIR 全量 opt 编译吃盘吃内存）；
+    #   2. 用与上游相同的公开容器镜像 ml-build，docker run 进去跑上游官方 ci/build_wheels.sh，
+    #      加 --config=wheel_release --config=no_rbe 去掉 Google RBE 依赖；
+    #   3. 并发压到 3（脚本里 --jobs=3），否则 RBE 配置自带的 --jobs=200 会直接把机器打爆。
+    # 首次要全量编 LLVM/MLIR + XLA + 扩展，可能耗时数小时；GitHub 托管 job 上限 6 小时。
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,6p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)  nproc: $(nproc)"
+          free -h
+          df -h /
+          docker --version
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: false
+      - name: Add swap and show free space
+        shell: bash
+        run: |
+          set -euo pipefail
+          (sudo fallocate -l 6G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=6144) >/dev/null 2>&1 || true
+          if [ -f /swapfile ]; then
+            sudo chmod 600 /swapfile || true
+            sudo mkswap /swapfile >/dev/null 2>&1 || true
+            sudo swapon /swapfile 2>/dev/null || echo "WARN: swapon 未成功，不加 swap"
+          fi
+          df -h /
+          free -h
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/torchtpu/linux/latest/get_torchtpu.sh'
+          './python/torchtpu/linux/latest/get_torchtpu.sh'
+      - name: Upload built wheel
+        uses: actions/upload-artifact@v4
+        with:
+          name: torchtpu-linux-x64
+          path: |
+            source/_torchtpu_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
