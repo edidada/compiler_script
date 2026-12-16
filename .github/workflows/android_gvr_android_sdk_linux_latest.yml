@@ -1,0 +1,59 @@
+name: build android/gvr_android_sdk/linux/latest
+on:
+  push:            { branches: ['android/gvr_android_sdk/linux/latest'] }
+  pull_request:    { branches: ['android/gvr_android_sdk/linux/latest'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - name: Show runner toolchain
+        run: |
+          set -euo pipefail
+          uname -a
+          nproc
+          df -h /
+      - name: Setup Java 17 for Android SDK tools
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+      - name: Install Android platform 26 and build-tools 28.0.3
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-26" "build-tools;28.0.3"
+      - name: Setup Java 8 for old Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - name: Checkout workflow repo
+        uses: actions/checkout@v4
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'android/gvr_android_sdk/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        run: |
+          set -euo pipefail
+          chmod +x 'android/gvr_android_sdk/linux/latest/get_gvr_android_sdk.sh'
+          './android/gvr_android_sdk/linux/latest/get_gvr_android_sdk.sh'
+      - name: Upload built packages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gvr-android-sdk-apk
+          path: source/_gvr_android_sdk_build/artifacts/*
+          if-no-files-found: error
