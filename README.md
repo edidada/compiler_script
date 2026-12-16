@@ -42,6 +42,7 @@
 | .github/workflows/c_ucore_v_linux_latest.yml | c/ucore_v/linux/latest | linux | latest | c/ucore_v/linux/latest/get_ucore.sh |
 | .github/workflows/c_uip_v_linux_latest.yml | c/uip_v/linux/latest | linux | latest | c/uip_v/linux/latest/get_uip.sh |
 | .github/workflows/c_valkey_v_linux_latest.yml | c/valkey_v/linux/latest | linux | latest | c/valkey_v/linux/latest/get_valkey.sh |
+| .github/workflows/c_vlc_linux_latest.yml | c/vlc/linux/latest | linux | latest | c/vlc/linux/latest/get_vlc.sh |
 | .github/workflows/c_wrk_linux_latest.yml | c/wrk/linux/latest | linux | latest | c/wrk/linux/latest/get_wrk.sh |
 | .github/workflows/c_xv6_linux_latest.yml | c/xv6/linux/latest | linux | latest | c/xv6/linux/latest/get_xv6.sh |
 | .github/workflows/cpp_3fs_v_linux_latest.yml | cpp/3fs_v/linux/latest | linux | latest | cpp/3fs_v/linux/latest/get_3fs_linux24.sh |
