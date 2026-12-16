@@ -1,0 +1,55 @@
+name: build swift/gpuimage3/macos/latest
+
+on:
+  push:
+    branches:
+      - 'swift/gpuimage3/macos/latest'
+  pull_request:
+    branches:
+      - 'swift/gpuimage3/macos/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          uname -a
+          (sysctl -n hw.ncpu 2>/dev/null || nproc)
+          df -h /
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'swift/gpuimage3/macos/latest/get_gpuimage3.sh'
+          './swift/gpuimage3/macos/latest/get_gpuimage3.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpuimage3-macos-arm64
+          path: |
+            source/_gpuimage3_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
