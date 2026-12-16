@@ -43,6 +43,7 @@
 | .github/workflows/cpp_ace_v_linux_latest.yml | cpp/ace_v/linux/latest | linux | latest | cpp/ace_v/linux/latest/get_ace_linux.sh |
 | .github/workflows/cpp_asio_v_linux_latest.yml | cpp/asio_v/linux/latest | linux | latest | cpp/asio_v/linux/latest/get_asio.sh |
 | .github/workflows/cpp_benchmark_linux_1_9_4.yml | cpp/benchmark/linux/1_9_4 | linux | 1_9_4 | cpp/benchmark/linux/1_9_4/get_benchmark_linux_1_9_4.sh |
+| .github/workflows/cpp_bino_linux_latest.yml | cpp/bino/linux/latest | linux | latest | cpp/bino/linux/latest/get_bino.sh |
 | .github/workflows/cpp_bochs_linux_latest.yml | cpp/bochs/linux/latest | linux | latest | cpp/bochs/linux/latest/get_bochs.sh |
 | .github/workflows/cpp_boost_v_linux_latest.yml | cpp/boost_v/linux/latest | linux | latest | cpp/boost_v/linux/latest/get_boost.sh |
 | .github/workflows/cpp_box64_linux_latest.yml | cpp/box64/linux/latest | linux | latest | cpp/box64/linux/latest/get_box64.sh |
