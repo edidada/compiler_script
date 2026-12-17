@@ -24,6 +24,7 @@
 | .github/workflows/c_ffmpeg_v_linux_8_0_0.yml | c/ffmpeg_v/linux/8_0_0 | linux | 8_0_0 | c/ffmpeg_v/linux/8_0_0/get_ffmpeg8.sh |
 | .github/workflows/c_ffmpeg_v_linux_latest.yml | c/ffmpeg_v/linux/latest | linux | latest | c/ffmpeg_v/linux/latest/get_ffmpeg.sh |
 | .github/workflows/c_flex_linux_2_6_5.yml | c/flex/linux/2_6_5 | linux | 2_6_5 | c/flex/linux/2_6_5/get_flex_2_6_5.sh |
+| .github/workflows/c_gdb_linux_latest.yml | c/gdb/linux/latest | linux | latest | c/gdb/linux/latest/get_gdb.sh |
 | .github/workflows/c_glibc_v_linux_latest.yml | c/glibc_v/linux/latest | linux | latest | c/glibc_v/linux/latest/get_glibc.sh |
 | .github/workflows/c_janet_v_linux_latest.yml | c/janet_v/linux/latest | linux | latest | c/janet_v/linux/latest/get_janet.sh |
 | .github/workflows/c_logcabin_linux_1_1_0.yml | c/logcabin/linux/1_1_0 | linux | 1_1_0 | c/logcabin/linux/1_1_0/get_logcabin.sh |

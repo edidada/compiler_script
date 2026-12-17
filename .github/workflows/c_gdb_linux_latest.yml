@@ -1,0 +1,44 @@
+name: build c/gdb/linux/latest
+on:
+  push:            { branches: ['c/gdb/linux/latest'] }
+  pull_request:    { branches: ['c/gdb/linux/latest'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Show runner toolchain
+        run: |
+          set -euo pipefail
+          uname -a
+          cat /etc/os-release
+          echo "cpus=$(nproc)"
+          free -h
+          df -h /
+          gcc --version | head -1
+          python3 --version
+      - name: Checkout workflow repo
+        uses: actions/checkout@v4
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'c/gdb/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        run: |
+          set -euo pipefail
+          chmod +x 'c/gdb/linux/latest/get_gdb.sh'
+          './c/gdb/linux/latest/get_gdb.sh'
+      - name: Upload built packages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gdb-linux-x64
+          path: source/_gdb_build/artifacts/*
+          if-no-files-found: error
