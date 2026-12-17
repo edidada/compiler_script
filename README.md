@@ -28,6 +28,7 @@
 | .github/workflows/c_gdb_linux_latest.yml | c/gdb/linux/latest | linux | latest | c/gdb/linux/latest/get_gdb.sh |
 | .github/workflows/c_glibc_v_linux_latest.yml | c/glibc_v/linux/latest | linux | latest | c/glibc_v/linux/latest/get_glibc.sh |
 | .github/workflows/c_janet_v_linux_latest.yml | c/janet_v/linux/latest | linux | latest | c/janet_v/linux/latest/get_janet.sh |
+| .github/workflows/c_lede_linux_latest.yml | c/lede/linux/latest | linux | latest | c/lede/linux/latest/get_lede.sh |
 | .github/workflows/c_logcabin_linux_1_1_0.yml | c/logcabin/linux/1_1_0 | linux | 1_1_0 | c/logcabin/linux/1_1_0/get_logcabin.sh |
 | .github/workflows/c_lwip_v_linux_2_2_0.yml | c/lwip_v/linux/2_2_0 | linux | 2_2_0 | c/lwip_v/linux/2_2_0/get_lwip.sh |
 | .github/workflows/c_lwip_v_linux_latest.yml | c/lwip_v/linux/latest | linux | latest | c/lwip_v/linux/latest/get_lwip.sh |
