@@ -38,6 +38,7 @@
 | .github/workflows/c_newlib_v_linux_latest.yml | c/newlib_v/linux/latest | linux | latest | c/newlib_v/linux/latest/get_newlib.sh |
 | .github/workflows/c_nginx_v_linux_latest.yml | c/nginx_v/linux/latest | linux | latest | c/nginx_v/linux/latest/get_nginx.sh |
 | .github/workflows/c_openwrt_linux_latest.yml | c/openwrt/linux/latest | linux | latest | c/openwrt/linux/latest/get_openwrt.sh |
+| .github/workflows/c_openwrt_sdk_v_linux_24_10_8.yml | c/openwrt_sdk_v/linux/24_10_8 | linux | 24.10.8 | c/openwrt_sdk_v/linux/24_10_8/get_openwrt_sdk.sh |
 | .github/workflows/c_picolibc_v_linux_latest.yml | c/picolibc_v/linux/latest | linux | latest | c/picolibc_v/linux/latest/get_picolibc.sh |
 | .github/workflows/c_privoxy_v_linux_latest.yml | c/privoxy_v/linux/latest | linux | latest | c/privoxy_v/linux/latest/get_privoxy.sh |
 | .github/workflows/c_redis_v_linux_5.yml | c/redis_v/linux/5 | linux | 5 | c/redis_v/linux/5/get_redis_v5.sh |
