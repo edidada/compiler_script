@@ -1,0 +1,116 @@
+name: build android/lineageos/linux/latest
+
+# LineageOS 完整 ROM 构建（repo init/sync + breakfast/brunch <device>）。
+#
+# 完整源码 + out/ 需要 450 GB 以上空闲磁盘，标准 GitHub 托管 runner 只有约
+# 84 GB 根盘且单 job 上限 6 小时，物理上跑不完。因此 build job 跑在带
+# lineageos 标签的 self-hosted runner 上；没有在线 runner 时 preflight 会让
+# build job 跳过，并打印所需环境说明。
+on:
+  push:
+    branches: ['android/lineageos/linux/latest']
+  pull_request:
+    branches: ['android/lineageos/linux/latest']
+  workflow_dispatch:
+    inputs:
+      lineage_branch:
+        description: 'LineageOS manifest 分支，留空自动取最新 lineage-x.y'
+        required: false
+        default: ''
+      device:
+        description: '设备代号（例如 beryllium，需该分支有对应 device tree）'
+        required: false
+        default: 'beryllium'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      runner_found: ${{ steps.check.outputs.runner_found }}
+    steps:
+      - name: Check for an online self-hosted "lineageos" runner
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! gh api "repos/${GITHUB_REPOSITORY}/actions/runners" --paginate \
+              --jq '.workflow_runners[]? | select(.status=="online") | .labels[].name' \
+              > /tmp/labels.txt 2>/tmp/labels.err; then
+            echo "WARN: 查询 runner 列表失败，按「没有 runner」处理。原因："
+            sed -n '1,3p' /tmp/labels.err
+            : > /tmp/labels.txt
+          fi
+          sort -u /tmp/labels.txt -o /tmp/labels.txt
+          echo "==== 当前在线 self-hosted runner 的标签 ===="
+          if [ -s /tmp/labels.txt ]; then cat /tmp/labels.txt; else echo "(一个都没有)"; fi
+          if grep -qx 'lineageos' /tmp/labels.txt; then
+            echo "runner_found=true" >> "$GITHUB_OUTPUT"
+            echo "找到在线的 lineageos runner，继续构建。"
+          else
+            echo "runner_found=false" >> "$GITHUB_OUTPUT"
+            cat <<'TXT'
+          没有标签为 lineageos 的在线 self-hosted runner，build job 跳过。
+          要真跑这条构建，需要一台 Linux x86_64 机器：>= 500 GB 空闲磁盘、>= 32 GB 内存、
+          能访问 github.com/LineageOS 与 android.googlesource.com（或配置镜像），
+          并提前准备目标设备的 vendor blobs。然后在机器上：
+            1) 取注册 token（有效期 1 小时，别贴到公开日志里）：
+               gh api -X POST repos/OWNER/REPO/actions/runners/registration-token
+            2) 下载并配置 runner：
+               curl -fsSL https://github.com/actions/runner/releases/latest/download/actions-runner-linux-x64.tar.gz -o r.tar.gz
+               mkdir -p actions-runner && tar -xzf r.tar.gz -C actions-runner
+               cd actions-runner && ./config.sh --url https://github.com/OWNER/REPO --token TOKEN \
+                 --labels lineageos --unattended && ./run.sh
+          TXT
+          fi
+
+  build:
+    needs: preflight
+    if: needs.preflight.outputs.runner_found == 'true'
+    runs-on: [self-hosted, lineageos]
+    timeout-minutes: 720
+    steps:
+      - name: Preflight tooling on the self-hosted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "runner    = $(hostname) / $(uname -srm)"
+          echo "free disk = $(df -BG --output=avail "${RUNNER_WORKSPACE:-$PWD}" | tail -1)"
+          for t in git curl python3 tar gh; do
+            command -v "$t" >/dev/null 2>&1 || { echo "FATAL: runner 上缺 $t" >&2; exit 1; }
+          done
+      - name: Checkout workflow repo
+        uses: actions/checkout@v4
+      - name: Clone matching source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'android/lineageos/linux/latest'
+      - name: Build LineageOS
+        working-directory: source
+        shell: bash
+        env:
+          LINEAGE_BRANCH: ${{ github.event.inputs.lineage_branch || '' }}
+          LINEAGE_DEVICE: ${{ github.event.inputs.device || 'beryllium' }}
+          LINEAGE_WORK_DIR: ${{ github.workspace }}/lineageos-build
+        run: |
+          set -euo pipefail
+          chmod +x -- 'android/lineageos/linux/latest/build_lineageos.sh'
+          './android/lineageos/linux/latest/build_lineageos.sh'
+      - name: Upload ROM artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lineageos-rom
+          path: |
+            lineageos-build/out/target/product/*/*.zip
+            lineageos-build/out/target/product/*/*.img
+          if-no-files-found: error
