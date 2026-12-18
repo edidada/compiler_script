@@ -1,0 +1,43 @@
+name: build c/syntax_indent/linux/latest
+on:
+  push:            { branches: ['c/syntax_indent/linux/latest'] }
+  pull_request:    { branches: ['c/syntax_indent/linux/latest'] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Show runner toolchain
+        run: |
+          set -euo pipefail
+          uname -a
+          cat /etc/os-release
+          echo "cpus=$(nproc)"
+          free -h
+          df -h /
+          gcc --version | head -1
+      - name: Checkout workflow repo
+        uses: actions/checkout@v4
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'c/syntax_indent/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        run: |
+          set -euo pipefail
+          chmod +x 'c/syntax_indent/linux/latest/get_syntax_indent.sh'
+          './c/syntax_indent/linux/latest/get_syntax_indent.sh'
+      - name: Upload built packages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: syntax_indent-linux-x64
+          path: source/_syntax_indent_build/artifacts/*
+          if-no-files-found: error
