@@ -6,6 +6,7 @@
 
 | Workflow YAML | 软件（分支） | OS | 版本 | 源脚本 |
 | --- | --- | --- | --- | --- |
+| .github/workflows/c_lcc_linux_latest.yml | c/lcc/linux/latest | linux | latest | c/lcc/linux/latest/get_lcc.sh |
 | .github/workflows/android_android_gpuimage_linux_latest.yml | android/android_gpuimage/linux/latest | linux | latest | android/android_gpuimage/linux/latest/get_android_gpuimage.sh |
 | .github/workflows/android_android_gpuimage_plus_linux_latest.yml | android/android_gpuimage_plus/linux/latest | linux | latest | android/android_gpuimage_plus/linux/latest/get_android_gpuimage_plus.sh |
 | .github/workflows/android_gvr_android_sdk_linux_latest.yml | android/gvr_android_sdk/linux/latest | linux | latest | android/gvr_android_sdk/linux/latest/get_gvr_android_sdk.sh |
