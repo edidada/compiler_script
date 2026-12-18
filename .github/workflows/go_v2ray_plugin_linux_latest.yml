@@ -45,7 +45,7 @@ jobs:
       - name: Upload built packages
         uses: actions/upload-artifact@v4
         with:
-          name: v2ray-plugin-linux-mipsle
+          name: v2ray-plugin-linux
           path: source/_v2ray_plugin_build/artifacts/*
           if-no-files-found: error
           retention-days: 14
