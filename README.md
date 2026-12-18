@@ -6,13 +6,6 @@
 
 | Workflow YAML | 软件（分支） | OS | 版本 | 源脚本 |
 | --- | --- | --- | --- | --- |
-| .github/workflows/c_ucc_linux_latest.yml | c/ucc/linux/latest | linux | latest | c/ucc/linux/latest/get_ucc.sh |
-| .github/workflows/c_tinycc_linux_latest.yml | c/tinycc/linux/latest | linux | latest | c/tinycc/linux/latest/get_tinycc.sh |
-| .github/workflows/c_syntax_indent_linux_latest.yml | c/syntax_indent/linux/latest | linux | latest | c/syntax_indent/linux/latest/get_syntax_indent.sh |
-| .github/workflows/c_lcc_linux_latest.yml | c/lcc/linux/latest | linux | latest | c/lcc/linux/latest/get_lcc.sh |
-| .github/workflows/c_chibicc_linux_latest.yml | c/chibicc/linux/latest | linux | latest | c/chibicc/linux/latest/get_chibicc.sh |
-| .github/workflows/c_c4_linux_latest.yml | c/c4/linux/latest | linux | latest | c/c4/linux/latest/get_c4.sh |
-| .github/workflows/c_c4_linux_latest.yml | c/c4/linux/latest | linux | latest | c/c4/linux/latest/get_c4.sh |
 | .github/workflows/android_android_gpuimage_linux_latest.yml | android/android_gpuimage/linux/latest | linux | latest | android/android_gpuimage/linux/latest/get_android_gpuimage.sh |
 | .github/workflows/android_android_gpuimage_plus_linux_latest.yml | android/android_gpuimage_plus/linux/latest | linux | latest | android/android_gpuimage_plus/linux/latest/get_android_gpuimage_plus.sh |
 | .github/workflows/android_gvr_android_sdk_linux_latest.yml | android/gvr_android_sdk/linux/latest | linux | latest | android/gvr_android_sdk/linux/latest/get_gvr_android_sdk.sh |
@@ -23,6 +16,8 @@
 | .github/workflows/android_pano360_linux_latest.yml | android/pano360/linux/latest | linux | latest | android/pano360/linux/latest/get_pano360.sh |
 | .github/workflows/android_spectaculum_linux_latest.yml | android/spectaculum/linux/latest | linux | latest | android/spectaculum/linux/latest/get_spectaculum.sh |
 | .github/workflows/as_nasm_v_linux_latest.yml | as/nasm_v/linux/latest | linux | latest | as/nasm_v/linux/latest/get_nasm.sh |
+| .github/workflows/c_c4_linux_latest.yml | c/c4/linux/latest | linux | latest | c/c4/linux/latest/get_c4.sh |
+| .github/workflows/c_chibicc_linux_latest.yml | c/chibicc/linux/latest | linux | latest | c/chibicc/linux/latest/get_chibicc.sh |
 | .github/workflows/c_coreutils_v_linux_latest.yml | c/coreutils_v/linux/latest | linux | latest | c/coreutils_v/linux/latest/get_coreutils.sh |
 | .github/workflows/c_cowgol_v_linux_latest.yml | c/cowgol_v/linux/latest | linux | latest | c/cowgol_v/linux/latest/get_cowgol.sh |
 | .github/workflows/c_dropbear_linux_latest.yml | c/dropbear/linux/latest | linux | latest | c/dropbear/linux/latest/get_dropbear.sh |
@@ -36,6 +31,7 @@
 | .github/workflows/c_gdb_linux_latest.yml | c/gdb/linux/latest | linux | latest | c/gdb/linux/latest/get_gdb.sh |
 | .github/workflows/c_glibc_v_linux_latest.yml | c/glibc_v/linux/latest | linux | latest | c/glibc_v/linux/latest/get_glibc.sh |
 | .github/workflows/c_janet_v_linux_latest.yml | c/janet_v/linux/latest | linux | latest | c/janet_v/linux/latest/get_janet.sh |
+| .github/workflows/c_lcc_linux_latest.yml | c/lcc/linux/latest | linux | latest | c/lcc/linux/latest/get_lcc.sh |
 | .github/workflows/c_lede_linux_latest.yml | c/lede/linux/latest | linux | latest | c/lede/linux/latest/get_lede.sh |
 | .github/workflows/c_logcabin_linux_1_1_0.yml | c/logcabin/linux/1_1_0 | linux | 1_1_0 | c/logcabin/linux/1_1_0/get_logcabin.sh |
 | .github/workflows/c_lwip_v_linux_2_2_0.yml | c/lwip_v/linux/2_2_0 | linux | 2_2_0 | c/lwip_v/linux/2_2_0/get_lwip.sh |
@@ -53,9 +49,12 @@
 | .github/workflows/c_redis_v_linux_7_4_2.yml | c/redis_v/linux/7_4_2 | linux | 7_4_2 | c/redis_v/linux/7_4_2/get_redis_v742.sh |
 | .github/workflows/c_rsync_v_linux_latest.yml | c/rsync_v/linux/latest | linux | latest | c/rsync_v/linux/latest/get_rsync.sh |
 | .github/workflows/c_sds_v_linux_latest.yml | c/sds_v/linux/latest | linux | latest | c/sds_v/linux/latest/get_sds.sh |
+| .github/workflows/c_syntax_indent_linux_latest.yml | c/syntax_indent/linux/latest | linux | latest | c/syntax_indent/linux/latest/get_syntax_indent.sh |
 | .github/workflows/c_tbox_v_linux_latest.yml | c/tbox_v/linux/latest | linux | latest | c/tbox_v/linux/latest/get_tbox.sh |
 | .github/workflows/c_tdengine_v_linux_latest.yml | c/tdengine_v/linux/latest | linux | latest | c/tdengine_v/linux/latest/get_tdengine.sh |
 | .github/workflows/c_tengine_v_linux_latest.yml | c/tengine_v/linux/latest | linux | latest | c/tengine_v/linux/latest/get_tengine.sh |
+| .github/workflows/c_tinycc_linux_latest.yml | c/tinycc/linux/latest | linux | latest | c/tinycc/linux/latest/get_tinycc.sh |
+| .github/workflows/c_ucc_linux_latest.yml | c/ucc/linux/latest | linux | latest | c/ucc/linux/latest/get_ucc.sh |
 | .github/workflows/c_ucore_v_linux_latest.yml | c/ucore_v/linux/latest | linux | latest | c/ucore_v/linux/latest/get_ucore.sh |
 | .github/workflows/c_uip_v_linux_latest.yml | c/uip_v/linux/latest | linux | latest | c/uip_v/linux/latest/get_uip.sh |
 | .github/workflows/c_valkey_v_linux_latest.yml | c/valkey_v/linux/latest | linux | latest | c/valkey_v/linux/latest/get_valkey.sh |
