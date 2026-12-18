@@ -6,6 +6,12 @@
 
 | Workflow YAML | 软件（分支） | OS | 版本 | 源脚本 |
 | --- | --- | --- | --- | --- |
+| .github/workflows/c_ucc_linux_latest.yml | c/ucc/linux/latest | linux | latest | c/ucc/linux/latest/get_ucc.sh |
+| .github/workflows/c_tinycc_linux_latest.yml | c/tinycc/linux/latest | linux | latest | c/tinycc/linux/latest/get_tinycc.sh |
+| .github/workflows/c_syntax_indent_linux_latest.yml | c/syntax_indent/linux/latest | linux | latest | c/syntax_indent/linux/latest/get_syntax_indent.sh |
+| .github/workflows/c_lcc_linux_latest.yml | c/lcc/linux/latest | linux | latest | c/lcc/linux/latest/get_lcc.sh |
+| .github/workflows/c_chibicc_linux_latest.yml | c/chibicc/linux/latest | linux | latest | c/chibicc/linux/latest/get_chibicc.sh |
+| .github/workflows/c_c4_linux_latest.yml | c/c4/linux/latest | linux | latest | c/c4/linux/latest/get_c4.sh |
 | .github/workflows/c_c4_linux_latest.yml | c/c4/linux/latest | linux | latest | c/c4/linux/latest/get_c4.sh |
 | .github/workflows/android_android_gpuimage_linux_latest.yml | android/android_gpuimage/linux/latest | linux | latest | android/android_gpuimage/linux/latest/get_android_gpuimage.sh |
 | .github/workflows/android_android_gpuimage_plus_linux_latest.yml | android/android_gpuimage_plus/linux/latest | linux | latest | android/android_gpuimage_plus/linux/latest/get_android_gpuimage_plus.sh |
