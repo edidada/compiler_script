@@ -1,0 +1,59 @@
+name: build rust/qdrant/linux/latest
+
+on:
+  push:
+    branches:
+      - 'rust/qdrant/linux/latest'
+  pull_request:
+    branches:
+      - 'rust/qdrant/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Qdrant（qdrant/qdrant，Rust）源码编译：上游 Cargo.toml rust-version=1.98，
+    # 用 dtolnay action 固定 1.100.0（与官方 Dockerfile 一致）。
+    # 上游 release profile 是 fat LTO，脚本里覆盖为 thin LTO 以适配 4 核 / 16GB runner。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Free disk space（Rust 依赖编译产物较大）
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghc /opt/hostedtoolcache/CodeQL 2>/dev/null || true
+          df -h /
+      - name: Set up Rust 1.100.0
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.100.0'
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'rust/qdrant/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'rust/qdrant/linux/latest/get_qdrant.sh'
+          './rust/qdrant/linux/latest/get_qdrant.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: qdrant-linux-x86_64
+          path: source/_qdrant_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
