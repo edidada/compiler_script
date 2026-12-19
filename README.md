@@ -312,6 +312,7 @@
 | .github/workflows/rust_mio_linux_1_1_1.yml | rust/mio/linux/1_1_1 | linux | 1_1_1 | rust/mio/linux/1_1_1/get_mio_1_1_1_linux.sh |
 | .github/workflows/rust_nydus_linux_latest.yml | rust/nydus/linux/latest | linux | latest | rust/nydus/linux/latest/get_nydus.sh |
 | .github/workflows/rust_pingora_v_linux_latest.yml | rust/pingora_v/linux/latest | linux | latest | rust/pingora_v/linux/latest/get_pingora_linux.sh |
+| .github/workflows/rust_qdrant_linux_latest.yml | rust/qdrant/linux/latest | linux | latest | rust/qdrant/linux/latest/get_qdrant.sh |
 | .github/workflows/rust_rayon_linux_1_12_0.yml | rust/rayon/linux/1_12_0 | linux | 1_12_0 | rust/rayon/linux/1_12_0/get_rust.sh |
 | .github/workflows/rust_rayon_linux_latest.yml | rust/rayon/linux/latest | linux | latest | rust/rayon/linux/latest/get_rust.sh |
 | .github/workflows/rust_rayon_macos_1_12_0.yml | rust/rayon/macos/1_12_0 | macos | 1_12_0 | rust/rayon/macos/1_12_0/get_rust.sh |
