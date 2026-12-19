@@ -1,0 +1,48 @@
+name: build c/pgvector/linux/latest
+
+on:
+  push:
+    branches:
+      - 'c/pgvector/linux/latest'
+  pull_request:
+    branches:
+      - 'c/pgvector/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # pgvector（pgvector/pgvector，C）是 PostgreSQL 扩展，官方构建入口是 PGXS Makefile：
+    # make && make install。脚本用 ubuntu-24.04 默认 PostgreSQL dev 包编译并启动临时实例验证。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'c/pgvector/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'c/pgvector/linux/latest/get_pgvector.sh'
+          './c/pgvector/linux/latest/get_pgvector.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: pgvector-linux-x86_64
+          path: source/_pgvector_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
