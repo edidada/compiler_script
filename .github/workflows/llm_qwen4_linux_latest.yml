@@ -1,0 +1,49 @@
+name: validate llm/qwen4/linux/latest
+
+on:
+  push:
+    branches:
+      - 'llm/qwen4/linux/latest'
+  pull_request:
+    branches:
+      - 'llm/qwen4/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+
+      - name: Check shell syntax and files
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir='llm/qwen4/linux/latest'
+          test -f "$dir/README.md"
+          for f in "$dir"/*.sh; do
+            bash -n "$f"
+            echo "syntax ok: $f"
+          done
+
+      - name: Smoke-test model manifest metadata
+        working-directory: source
+        shell: bash
+        env:
+          HF_ENDPOINT: https://huggingface.co
+          WORK_DIR: /tmp/qwen4_dl
+          LIST_ONLY: '1'
+        run: |
+          set -euo pipefail
+          bash llm/qwen4/linux/latest/get_model.sh
