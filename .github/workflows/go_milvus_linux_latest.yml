@@ -1,0 +1,71 @@
+name: build go/milvus/linux/latest
+
+on:
+  push:
+    branches:
+      - 'go/milvus/linux/latest'
+  pull_request:
+    branches:
+      - 'go/milvus/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Milvus（milvus-io/milvus，Go + C++）源码编译：make build-cpp + make build-go。
+    # 上游 try-build 在 ubuntu-24.04 冷编译 build-cpp（jobs=2）约 253-285 分钟；
+    # 这里清理磁盘、加 8G swap、jobs=3，并给足 360 分钟上限。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Free disk space and add swap
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL 2>/dev/null || true
+          sudo swapoff /mnt/swapfile 2>/dev/null || true
+          sudo rm -f /mnt/swapfile
+          sudo fallocate -l 8G /mnt/swapfile || sudo dd if=/dev/zero of=/mnt/swapfile bs=1M count=8192 status=none
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          df -h /
+          free -h
+      - name: Set up Go 1.26.11
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.11'
+          cache: false
+      - name: Set up Rust 1.95.0
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.95.0'
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'go/milvus/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'go/milvus/linux/latest/get_milvus.sh'
+          './go/milvus/linux/latest/get_milvus.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: milvus-linux-x86_64
+          path: source/_milvus_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
