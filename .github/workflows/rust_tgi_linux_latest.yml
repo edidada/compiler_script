@@ -1,0 +1,65 @@
+name: build rust/tgi/linux/latest
+
+on:
+  push:
+    branches:
+      - 'rust/tgi/linux/latest'
+  pull_request:
+    branches:
+      - 'rust/tgi/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # TGI（huggingface/text-generation-inference，Rust 路由/启动器/压测工具）源码编译：
+    # 上游 rust-toolchain.toml 固定 1.85.1；release-opt profile 的 fat LTO 由脚本覆盖为 thin LTO。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Free disk space and add swap
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL 2>/dev/null || true
+          sudo swapoff /mnt/swapfile 2>/dev/null || true
+          sudo rm -f /mnt/swapfile
+          sudo fallocate -l 8G /mnt/swapfile || sudo dd if=/dev/zero of=/mnt/swapfile bs=1M count=8192 status=none
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          df -h /
+          free -h
+      - name: Set up Rust 1.85.1
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.85.1'
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'rust/tgi/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'rust/tgi/linux/latest/get_tgi.sh'
+          './rust/tgi/linux/latest/get_tgi.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: tgi-linux-x86_64
+          path: source/_tgi_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14

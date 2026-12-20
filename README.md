@@ -349,6 +349,7 @@
 | .github/workflows/rust_starship_windows_1_26_0.yml | rust/starship/windows/1_26_0 | windows | 1_26_0 | rust/starship/windows/1_26_0/get_rust.ps1 |
 | .github/workflows/rust_starship_windows_latest.yml | rust/starship/windows/latest | windows | latest | rust/starship/windows/latest/get_rust.ps1 |
 | .github/workflows/rust_tansu_linux_latest.yml | rust/tansu/linux/latest | linux | latest | rust/tansu/linux/latest/build.sh |
+| .github/workflows/rust_tgi_linux_latest.yml | rust/tgi/linux/latest | linux | latest | rust/tgi/linux/latest/get_tgi.sh |
 | .github/workflows/rust_tikv_v_linux_latest.yml | rust/tikv_v/linux/latest | linux | latest | rust/tikv_v/linux/latest/get_tikv.sh |
 | .github/workflows/rust_tokio_linux_1_53_1.yml | rust/tokio/linux/1_53_1 | linux | 1_53_1 | rust/tokio/linux/1_53_1/get_rust.sh |
 | .github/workflows/rust_tokio_linux_latest.yml | rust/tokio/linux/latest | linux | latest | rust/tokio/linux/latest/get_rust.sh |
