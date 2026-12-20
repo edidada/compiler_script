@@ -1,0 +1,62 @@
+name: build python/lmdeploy/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/lmdeploy/linux/latest'
+  pull_request:
+    branches:
+      - 'python/lmdeploy/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # LMDeploy（InternLM/lmdeploy）TurboMind C++/CUDA 扩展源码编译：
+    # 固定 CUDA 12.8 toolkit，架构 89-real（Ada），NCCL 来自 pip nvidia-nccl-cu12；
+    # 只构建 _turbomind 与其 NCCL stub，不构建完整 Python wheel。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Free disk space and add swap
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL 2>/dev/null || true
+          sudo swapoff /mnt/swapfile 2>/dev/null || true
+          sudo rm -f /mnt/swapfile
+          sudo fallocate -l 8G /mnt/swapfile || sudo dd if=/dev/zero of=/mnt/swapfile bs=1M count=8192 status=none
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          df -h /
+          free -h
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'python/lmdeploy/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/lmdeploy/linux/latest/get_lmdeploy.sh'
+          './python/lmdeploy/linux/latest/get_lmdeploy.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: lmdeploy-turbomind-linux-x86_64
+          path: source/_lmdeploy_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
