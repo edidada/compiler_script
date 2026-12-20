@@ -10,7 +10,7 @@
 
 配套的私有脚本仓库：`edidada/github_codespaces_compile`（本地路径 `d:/develops/git/github/github_codespaces_compile`）。
 两个仓库**成对使用**：branch 名相同、workflow 与脚本一一对应。
-
+注意：github_codespaces_compile，也要checkout -b compiler_script同名新分支
 ## 2. 分支规划
 
 ### 命名规范
