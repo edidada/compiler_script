@@ -257,7 +257,7 @@
 | .github/workflows/javascript_photo_sphere_viewer_linux_latest.yml | javascript/photo_sphere_viewer/linux/latest | linux | latest | javascript/photo_sphere_viewer/linux/latest/get_photo_sphere_viewer.sh |
 | .github/workflows/javascript_three_js_linux_latest.yml | javascript/three_js/linux/latest | linux | latest | javascript/three_js/linux/latest/get_threejs.sh |
 | .github/workflows/kotlin_heliberboard_android_latest.yml | kotlin/heliberboard/android/latest | android | latest | kotlin/heliberboard/android/latest/build_heliberboard.sh |
-| .github/workflows/llm_qwen3_8_linux_latest.yml | llm/qwen3_8/linux/latest | linux | latest | llm/qwen3_8/linux/latest/get_model.sh |
+| .github/workflows/llm_qwen3_8_linux_latest.yml | llm/qwen3_8/linux/latest | linux | latest | llm/qwen3_8/linux/latest/get_model_qwen3_8.sh |
 | .github/workflows/lua_kong_v_linux_latest.yml | lua/kong_v/linux/latest | linux | latest | lua/kong_v/linux/latest/get_kong.sh |
 | .github/workflows/objc_gpuimage_macos_latest.yml | objc/gpuimage/macos/latest | macos | latest | objc/gpuimage/macos/latest/get_gpuimage.sh |
 | .github/workflows/objc_gvr_ios_sdk_ios_latest.yml | objc/gvr_ios_sdk/ios/latest | ios | latest | objc/gvr_ios_sdk/ios/latest/get_gvr_ios_sdk.sh |
