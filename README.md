@@ -302,6 +302,7 @@
 | .github/workflows/rust_clap_macos_latest.yml | rust/clap/macos/latest | macos | latest | rust/clap/macos/latest/get_rust.sh |
 | .github/workflows/rust_clap_windows_4_6_7.yml | rust/clap/windows/4_6_7 | windows | 4_6_7 | rust/clap/windows/4_6_7/get_rust.ps1 |
 | .github/workflows/rust_clap_windows_latest.yml | rust/clap/windows/latest | windows | latest | rust/clap/windows/latest/get_rust.ps1 |
+| .github/workflows/rust_claudes_c_compiler_linux_latest.yml | rust/claudes_c_compiler/linux/latest | linux | latest | rust/claudes_c_compiler/linux/latest/get_claudes_c_compiler.sh |
 | .github/workflows/rust_fcp_v_linux_latest.yml | rust/fcp_v/linux/latest | linux | latest | rust/fcp_v/linux/latest/get_rust_fcp.sh |
 | .github/workflows/rust_fd_linux_10_5_0.yml | rust/fd/linux/10_5_0 | linux | 10_5_0 | rust/fd/linux/10_5_0/get_rust.sh |
 | .github/workflows/rust_fd_linux_latest.yml | rust/fd/linux/latest | linux | latest | rust/fd/linux/latest/get_rust.sh |

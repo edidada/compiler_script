@@ -1,0 +1,60 @@
+name: build rust/claudes_c_compiler/linux/latest
+
+on:
+  push:
+    branches:
+      - 'rust/claudes_c_compiler/linux/latest'
+  pull_request:
+    branches:
+      - 'rust/claudes_c_compiler/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Claude's C Compiler（anthropics/claudes-c-compiler，Rust 从零实现的 C 编译器）
+    # 上游构建：cargo build --release，无第三方 crate 依赖，产出 5 个架构入口二进制
+    # （ccc / ccc-x86 / ccc-arm / ccc-riscv / ccc-i686），内置汇编器与链接器。
+    # 仓库无 tag/release，latest 跟随 main；用 stable Rust 工具链。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,6p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)  nproc: $(nproc)"
+          df -h /
+      - name: Set up Rust stable
+        uses: dtolnay/rust-toolchain@stable
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'rust/claudes_c_compiler/linux/latest/get_claudes_c_compiler.sh'
+          './rust/claudes_c_compiler/linux/latest/get_claudes_c_compiler.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: claudes-c-compiler-linux-x64
+          path: |
+            source/_claudes_c_compiler_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
