@@ -23,6 +23,7 @@
 | .github/workflows/c_dropbear_linux_latest.yml | c/dropbear/linux/latest | linux | latest | c/dropbear/linux/latest/get_dropbear.sh |
 | .github/workflows/c_erofs_utils_linux_latest.yml | c/erofs_utils/linux/latest | linux | latest | c/erofs_utils/linux/latest/get_erofs_utils.sh |
 | .github/workflows/c_ewokos_linux_latest.yml | c/ewokos/linux/latest | linux | latest | c/ewokos/linux/latest/get_ewokos.sh |
+| .github/workflows/c_f2fs_tools_linux_latest.yml | c/f2fs_tools/linux/latest | linux | latest | c/f2fs_tools/linux/latest/get_f2fs_tools.sh |
 | .github/workflows/c_fastdfs_v_linux_6_08.yml | c/fastdfs_v/linux/6_08 | linux | 6_08 | c/fastdfs_v/linux/6_08/get_fastdfs.sh |
 | .github/workflows/c_fastdfs_v_linux_latest.yml | c/fastdfs_v/linux/latest | linux | latest | c/fastdfs_v/linux/latest/get_fastdfs.sh |
 | .github/workflows/c_ffmpeg_v_linux_8_0_0.yml | c/ffmpeg_v/linux/8_0_0 | linux | 8_0_0 | c/ffmpeg_v/linux/8_0_0/get_ffmpeg8.sh |

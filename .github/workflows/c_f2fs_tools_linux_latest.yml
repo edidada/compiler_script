@@ -1,0 +1,57 @@
+name: build c/f2fs_tools/linux/latest
+
+on:
+  push:
+    branches:
+      - 'c/f2fs_tools/linux/latest'
+  pull_request:
+    branches:
+      - 'c/f2fs_tools/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # f2fs-tools 是 Linux 内核 F2FS 的用户态工具集（mkfs.f2fs / fsck.f2fs / f2fs_io），
+    # 走 autotools，依赖 uuid/blkid/selinux/lz4/lzo2 的 -dev 包，脚本里统一 apt 装。
+    # 编译量很小（几十个 C 文件），10 分钟绰绰有余；脚本末尾会真的造一个 300MB 镜像
+    # 跑 mkfs.f2fs + fsck.f2fs，所以产物是可验证的，而不是"编过了就算"。
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,6p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)  nproc: $(nproc)"
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'c/f2fs_tools/linux/latest/get_f2fs_tools.sh'
+          './c/f2fs_tools/linux/latest/get_f2fs_tools.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: f2fs-tools-linux-x64
+          path: |
+            source/_f2fs_tools_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
