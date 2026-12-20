@@ -46,4 +46,4 @@ jobs:
           LIST_ONLY: '1'
         run: |
           set -euo pipefail
-          bash llm/qwen3_8/linux/latest/get_model.sh
+          bash llm/qwen3_8/linux/latest/get_model_qwen3_8.sh
