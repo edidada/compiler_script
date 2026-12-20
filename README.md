@@ -275,6 +275,7 @@
 | .github/workflows/python_python_v_linux_latest.yml | python/python_v/linux/latest | linux | latest | python/python_v/linux/latest/get_python.sh |
 | .github/workflows/python_pytorch_v_linux_latest.yml | python/pytorch_v/linux/latest | linux | latest | python/pytorch_v/linux/latest/get_python_pytorch_linux.sh |
 | .github/workflows/python_selenium_v_linux_latest.yml | python/selenium_v/linux/latest | linux | latest | python/selenium_v/linux/latest/get_selenium.sh |
+| .github/workflows/python_tensorrt_llm_linux_latest.yml | python/tensorrt_llm/linux/latest | linux | latest | python/tensorrt_llm/linux/latest/get_tensorrt_llm.sh |
 | .github/workflows/rust_anolisa_linux_latest.yml | rust/anolisa/linux/latest | linux | latest | rust/anolisa/linux/latest/get_anolisa.sh |
 | .github/workflows/rust_axum_linux_0_8_9.yml | rust/axum/linux/0_8_9 | linux | 0_8_9 | rust/axum/linux/0_8_9/get_rust.sh |
 | .github/workflows/rust_axum_linux_latest.yml | rust/axum/linux/latest | linux | latest | rust/axum/linux/latest/get_rust.sh |
