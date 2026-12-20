@@ -47,3 +47,27 @@ jobs:
         run: |
           set -euo pipefail
           bash llm/qwen3_8/linux/latest/get_model_qwen3_8.sh
+
+      - name: Smoke-test SGLang install plan
+        working-directory: source
+        shell: bash
+        env:
+          CHECK_ONLY: '1'
+        run: |
+          set -euo pipefail
+          bash llm/qwen3_8/linux/latest/install_sglang.sh
+
+      - name: Validate SGLang launch command
+        working-directory: source
+        shell: bash
+        env:
+          PRINT_ONLY: '1'
+        run: |
+          set -euo pipefail
+          out="$(bash llm/qwen3_8/linux/latest/launch_sglang.sh)"
+          echo "$out"
+          grep -q -- '--trust-remote-code' <<< "$out"
+          grep -q -- '--kv-cache-dtype fp8_e4m3' <<< "$out"
+          grep -q -- '--reasoning-parser qwen3' <<< "$out"
+          grep -q -- '--tool-call-parser qwen3_coder' <<< "$out"
+          grep -q -- '--port 30000' <<< "$out"
