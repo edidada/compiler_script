@@ -105,6 +105,7 @@
 | .github/workflows/cpp_foundationdb_v_linux_latest.yml | cpp/foundationdb_v/linux/latest | linux | latest | cpp/foundationdb_v/linux/latest/get_foundationdb_linux.sh |
 | .github/workflows/cpp_gcc_v_linux_7_5_0.yml | cpp/gcc_v/linux/7_5_0 | linux | 7_5_0 | cpp/gcc_v/linux/7_5_0/get_gcc7.sh |
 | .github/workflows/cpp_gcc_v_linux_latest.yml | cpp/gcc_v/linux/latest | linux | latest | cpp/gcc_v/linux/latest/get_gcc.sh |
+| .github/workflows/cpp_ggml_linux_latest.yml | cpp/ggml/linux/latest | linux | latest | cpp/ggml/linux/latest/get_ggml.sh |
 | .github/workflows/cpp_gmssl_v_linux_latest.yml | cpp/gmssl_v/linux/latest | linux | latest | cpp/gmssl_v/linux/latest/get_gmssl_linux.sh |
 | .github/workflows/cpp_googletest_linux_1_10_0.yml | cpp/googletest/linux/1_10_0 | linux | 1_10_0 | cpp/googletest/linux/1_10_0/get_googletest_linux_1_10_0.sh |
 | .github/workflows/cpp_googletest_linux_1_11_0.yml | cpp/googletest/linux/1_11_0 | linux | 1_11_0 | cpp/googletest/linux/1_11_0/get_googletest_linux_1_11_0.sh |

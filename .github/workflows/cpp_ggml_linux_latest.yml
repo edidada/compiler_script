@@ -1,0 +1,58 @@
+name: build cpp/ggml/linux/latest
+
+on:
+  push:
+    branches:
+      - 'cpp/ggml/linux/latest'
+  pull_request:
+    branches:
+      - 'cpp/ggml/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # ggml（ggml-org/ggml，机器学习张量库，llama.cpp 的独立张量后端项目）
+    # 上游构建：CMake standalone，自动解析最新稳定 tag（vX.Y.Z），
+    # Release + Ninja + GGML_NATIVE=OFF，构建共享库、头文件、CMake/pkg-config
+    # 包以及 simple-ctx/simple-backend 等 examples，冒烟验证矩阵乘法输出。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,6p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)  nproc: $(nproc)"
+          df -h /
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'cpp/ggml/linux/latest/get_ggml.sh'
+          './cpp/ggml/linux/latest/get_ggml.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: ggml-linux-x64
+          path: |
+            source/_ggml_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
