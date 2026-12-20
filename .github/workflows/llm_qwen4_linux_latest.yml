@@ -47,3 +47,28 @@ jobs:
         run: |
           set -euo pipefail
           bash llm/qwen4/linux/latest/get_model_qwen4.sh
+
+      - name: Smoke-test SGLang install plan
+        working-directory: source
+        shell: bash
+        env:
+          CHECK_ONLY: '1'
+        run: |
+          set -euo pipefail
+          bash llm/qwen4/linux/latest/install_sglang.sh
+
+      - name: Validate SGLang launch command
+        working-directory: source
+        shell: bash
+        env:
+          PRINT_ONLY: '1'
+        run: |
+          set -euo pipefail
+          out="$(bash llm/qwen4/linux/latest/launch_sglang.sh)"
+          echo "$out"
+          grep -q -- '--trust-remote-code' <<< "$out"
+          grep -q -- '--qsa-indexer-dtype fp8_e4m3' <<< "$out"
+          grep -q -- '--speculative-algorithm NEXTN' <<< "$out"
+          grep -q -- '--max-running-requests 48' <<< "$out"
+          grep -q -- '--reasoning-parser auto' <<< "$out"
+          grep -q -- '--port 30000' <<< "$out"
