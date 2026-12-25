@@ -1,0 +1,60 @@
+name: build ts/veridsh/linux/latest
+
+on:
+  push:
+    branches:
+      - 'ts/veridsh/linux/latest'
+  pull_request:
+    branches:
+      - 'ts/veridsh/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # veriDSH（vharness/veriDSH，SJTU IPADS 形式化验证 AI Agent Harness，
+    # 基于 DeepSeek Harness，Wasm 微内核 + 原生 Landlock/flock 沙箱原语）
+    # 上游构建：Node.js 24.22.3 + pnpm 11.28.5，pnpm install --frozen-lockfile，
+    # pnpm run build --serial，native/system 产出静态 musl landlock-run 与
+    # glibc/musl flock 扩展，vh:prepare / vh:smoke / vh:pack-release 打包为
+    # dist/veriDSH-linux-x64.tar.gz；随后解包做 --vh-verify / --vh-status 冒烟。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,6p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)  nproc: $(nproc)"
+          df -h /
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'ts/veridsh/linux/latest/get_veridsh.sh'
+          './ts/veridsh/linux/latest/get_veridsh.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: veridsh-linux-x64
+          path: |
+            source/_veridsh_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
