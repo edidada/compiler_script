@@ -1,0 +1,73 @@
+name: build cpp/openroad/linux/latest
+
+on:
+  push:
+    branches:
+      - 'cpp/openroad/linux/latest'
+  pull_request:
+    branches:
+      - 'cpp/openroad/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # OpenROAD（The-OpenROAD-Project/OpenROAD，开源 RTL-to-GDSII 数字后端 EDA）
+    # 上游已移除 CMake，Bazel 是唯一构建系统：DependencyInstaller.sh 安装
+    # 基础/XCB 运行库与 bazelisk；按上游 Release Packages 工作流构建 GUI 完整二进制
+    # （--config=opt --//:platform=gui）与 man 手册（--config=release），复用上游
+    # packaging/release 脚本生成 openroad-<version>-linux-x86_64.tar.gz；
+    # 冒烟检查 ldd、-version、Tcl ord::openroad_version/man 与 offscreen GUI。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,6p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)  nproc: $(nproc)"
+          df -h /
+      - name: Free disk space and add swap
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL 2>/dev/null || true
+          sudo swapoff /mnt/swapfile 2>/dev/null || true
+          sudo rm -f /mnt/swapfile
+          sudo fallocate -l 8G /mnt/swapfile || sudo dd if=/dev/zero of=/mnt/swapfile bs=1M count=8192 status=none
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          df -h /
+          free -h
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'cpp/openroad/linux/latest/get_openroad.sh'
+          './cpp/openroad/linux/latest/get_openroad.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: openroad-linux-x64
+          path: |
+            source/_openroad_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14

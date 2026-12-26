@@ -148,6 +148,7 @@
 | .github/workflows/cpp_openjdk_linux_17.yml | cpp/openjdk/linux/17 | linux | 17 | cpp/openjdk/linux/17/build_openjdk17.sh |
 | .github/workflows/cpp_openjdk_linux_21.yml | cpp/openjdk/linux/21 | linux | 21 | cpp/openjdk/linux/21/download_openjdk21_jdk21.sh |
 | .github/workflows/cpp_openjdk_linux_25.yml | cpp/openjdk/linux/25 | linux | 25 | cpp/openjdk/linux/25/download_openjdk25.sh |
+| .github/workflows/cpp_openroad_linux_latest.yml | cpp/openroad/linux/latest | linux | latest | cpp/openroad/linux/latest/get_openroad.sh |
 | .github/workflows/cpp_openssl_v_linux_latest.yml | cpp/openssl_v/linux/latest | linux | latest | cpp/openssl_v/linux/latest/get_openssl.sh |
 | .github/workflows/cpp_osg_v_linux_latest.yml | cpp/osg_v/linux/latest | linux | latest | cpp/osg_v/linux/latest/get_osg.sh |
 | .github/workflows/cpp_paozhu_v_linux_latest.yml | cpp/paozhu_v/linux/latest | linux | latest | cpp/paozhu_v/linux/latest/get_paozhu_linux.sh |
