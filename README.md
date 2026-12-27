@@ -179,6 +179,7 @@
 | .github/workflows/cpp_tiny_network_v_linux_latest.yml | cpp/tiny_network_v/linux/latest | linux | latest | cpp/tiny_network_v/linux/latest/get_tiny_network.sh |
 | .github/workflows/cpp_tinylsm_v_linux_latest.yml | cpp/tinylsm_v/linux/latest | linux | latest | cpp/tinylsm_v/linux/latest/get_tinylsm_linux.sh |
 | .github/workflows/cpp_tinyrpc_v_linux_latest.yml | cpp/tinyrpc_v/linux/latest | linux | latest | cpp/tinyrpc_v/linux/latest/get_tinyrpc.sh |
+| .github/workflows/cpp_transfusion_cuda_linux_latest.yml | cpp/transfusion_cuda/linux/latest | linux | latest | cpp/transfusion_cuda/linux/latest/get_transfusion_cuda.sh |
 | .github/workflows/cpp_trojan_v_linux_latest.yml | cpp/trojan_v/linux/latest | linux | latest | cpp/trojan_v/linux/latest/get_trojan.sh |
 | .github/workflows/cpp_vsag_linux_latest.yml | cpp/vsag/linux/latest | linux | latest | cpp/vsag/linux/latest/get_vsag.sh |
 | .github/workflows/cpp_webkit_v_linux_latest.yml | cpp/webkit_v/linux/latest | linux | latest | cpp/webkit_v/linux/latest/get_webkit.sh |
