@@ -103,6 +103,7 @@
 | .github/workflows/cpp_filezilla3_v_linux_latest.yml | cpp/filezilla3_v/linux/latest | linux | latest | cpp/filezilla3_v/linux/latest/get_filezilla3_linux1.sh<br>cpp/filezilla3_v/linux/latest/get_filezilla3_linux2.sh<br>cpp/filezilla3_v/linux/latest/get_filezilla3_linux3.sh |
 | .github/workflows/cpp_firefox_linux_latest.yml | cpp/firefox/linux/latest | linux | latest | cpp/firefox/linux/latest/get_firefox.sh |
 | .github/workflows/cpp_foundationdb_v_linux_latest.yml | cpp/foundationdb_v/linux/latest | linux | latest | cpp/foundationdb_v/linux/latest/get_foundationdb_linux.sh |
+| .github/workflows/cpp_ftlc_linux_latest.yml | cpp/ftlc/linux/latest | linux | latest | cpp/ftlc/linux/latest/get_ftlc.sh |
 | .github/workflows/cpp_gcc_v_linux_7_5_0.yml | cpp/gcc_v/linux/7_5_0 | linux | 7_5_0 | cpp/gcc_v/linux/7_5_0/get_gcc7.sh |
 | .github/workflows/cpp_gcc_v_linux_latest.yml | cpp/gcc_v/linux/latest | linux | latest | cpp/gcc_v/linux/latest/get_gcc.sh |
 | .github/workflows/cpp_ggml_linux_latest.yml | cpp/ggml/linux/latest | linux | latest | cpp/ggml/linux/latest/get_ggml.sh |
