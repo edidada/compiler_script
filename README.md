@@ -175,6 +175,7 @@
 | .github/workflows/cpp_tbb_linux_2022_2_0.yml | cpp/tbb/linux/2022_2_0 | linux | 2022_2_0 | cpp/tbb/linux/2022_2_0/get_tbb2022_2_0_linux.sh |
 | .github/workflows/cpp_telegram_macos_latest.yml | cpp/telegram/macos/latest | macos | latest | cpp/telegram/macos/latest/get_telegram_mac.sh |
 | .github/workflows/cpp_telegram_v_linux_latest.yml | cpp/telegram_v/linux/latest | linux | latest | cpp/telegram_v/linux/latest/get_telegram_linux.sh |
+| .github/workflows/cpp_tensorrt_linux_latest.yml | cpp/tensorrt/linux/latest | linux | latest | cpp/tensorrt/linux/latest/get_tensorrt.sh |
 | .github/workflows/cpp_tiny_network_v_linux_latest.yml | cpp/tiny_network_v/linux/latest | linux | latest | cpp/tiny_network_v/linux/latest/get_tiny_network.sh |
 | .github/workflows/cpp_tinylsm_v_linux_latest.yml | cpp/tinylsm_v/linux/latest | linux | latest | cpp/tinylsm_v/linux/latest/get_tinylsm_linux.sh |
 | .github/workflows/cpp_tinyrpc_v_linux_latest.yml | cpp/tinyrpc_v/linux/latest | linux | latest | cpp/tinyrpc_v/linux/latest/get_tinyrpc.sh |
