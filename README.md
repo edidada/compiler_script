@@ -42,6 +42,7 @@
 | .github/workflows/c_netcat_v_linux_latest.yml | c/netcat_v/linux/latest | linux | latest | c/netcat_v/linux/latest/get_netcat.sh |
 | .github/workflows/c_newlib_v_linux_latest.yml | c/newlib_v/linux/latest | linux | latest | c/newlib_v/linux/latest/get_newlib.sh |
 | .github/workflows/c_nginx_v_linux_latest.yml | c/nginx_v/linux/latest | linux | latest | c/nginx_v/linux/latest/get_nginx.sh |
+| .github/workflows/c_opensips_linux_latest.yml | c/opensips/linux/latest | linux | latest | c/opensips/linux/latest/get_opensips.sh |
 | .github/workflows/c_openssh_linux_latest.yml | c/openssh/linux/latest | linux | latest | c/openssh/linux/latest/get_openssh.sh |
 | .github/workflows/c_openwrt_linux_latest.yml | c/openwrt/linux/latest | linux | latest | c/openwrt/linux/latest/get_openwrt.sh |
 | .github/workflows/c_openwrt_sdk_linux_latest.yml | c/openwrt_sdk/linux/latest | linux | latest | c/openwrt_sdk/linux/latest/get_openwrt_sdk.sh |
