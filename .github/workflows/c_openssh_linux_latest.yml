@@ -1,0 +1,58 @@
+name: build c/openssh/linux/latest
+
+on:
+  push:
+    branches:
+      - 'c/openssh/linux/latest'
+  pull_request:
+    branches:
+      - 'c/openssh/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,6p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)  nproc: $(nproc)"
+          gcc --version | sed -n '1p'
+          openssl version
+          df -h / | sed -n '1,2p'
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'c/openssh/linux/latest/get_openssh.sh'
+          './c/openssh/linux/latest/get_openssh.sh'
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: openssh-linux-x64
+          path: source/_openssh_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
