@@ -283,6 +283,7 @@
 | .github/workflows/python_faust_linux_latest.yml | python/faust/linux/latest | linux | latest | python/faust/linux/latest/get_faust.sh |
 | .github/workflows/python_lmdeploy_linux_latest.yml | python/lmdeploy/linux/latest | linux | latest | python/lmdeploy/linux/latest/get_lmdeploy.sh |
 | .github/workflows/python_lookout_linux_latest.yml | python/lookout/linux/latest | linux | latest | python/lookout/linux/latest/get_lookout.sh |
+| .github/workflows/python_mobile_agent_linux_latest.yml | python/mobile_agent/linux/latest | linux | latest | python/mobile_agent/linux/latest/get_mobile_agent.sh |
 | .github/workflows/python_patroni_linux_4_0_0.yml | python/patroni/linux/4_0_0 | linux | 4_0_0 | python/patroni/linux/4_0_0/get_patroni_4_0_0.sh |
 | .github/workflows/python_pulp_linux_3_3_0.yml | python/pulp/linux/3_3_0 | linux | 3_3_0 | python/pulp/linux/3_3_0/get_python_pulp_linux_3_3_0.sh |
 | .github/workflows/python_python_v_linux_latest.yml | python/python_v/linux/latest | linux | latest | python/python_v/linux/latest/get_python.sh |
