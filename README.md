@@ -282,6 +282,7 @@
 | .github/workflows/python_deepfacelive_windows_latest.yml | python/deepfacelive/windows/latest | windows | latest | python/deepfacelive/windows/latest/get_deepfacelive.sh |
 | .github/workflows/python_droidrun_linux_latest.yml | python/droidrun/linux/latest | linux | latest | python/droidrun/linux/latest/get_droidrun.sh |
 | .github/workflows/python_faust_linux_latest.yml | python/faust/linux/latest | linux | latest | python/faust/linux/latest/get_faust.sh |
+| .github/workflows/python_langgraph_linux_latest.yml | python/langgraph/linux/latest | linux | latest | python/langgraph/linux/latest/get_langgraph.sh |
 | .github/workflows/python_lmdeploy_linux_latest.yml | python/lmdeploy/linux/latest | linux | latest | python/lmdeploy/linux/latest/get_lmdeploy.sh |
 | .github/workflows/python_lookout_linux_latest.yml | python/lookout/linux/latest | linux | latest | python/lookout/linux/latest/get_lookout.sh |
 | .github/workflows/python_mobile_agent_linux_latest.yml | python/mobile_agent/linux/latest | linux | latest | python/mobile_agent/linux/latest/get_mobile_agent.sh |

@@ -1,0 +1,51 @@
+name: build python/langgraph/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/langgraph/linux/latest'
+  pull_request:
+    branches:
+      - 'python/langgraph/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/langgraph/linux/latest/get_langgraph.sh'
+          './python/langgraph/linux/latest/get_langgraph.sh'
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: langgraph-linux-latest
+          path: source/_langgraph_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
