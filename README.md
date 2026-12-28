@@ -247,6 +247,7 @@
 | .github/workflows/java_nacos_v_linux_latest.yml | java/nacos_v/linux/latest | linux | latest | java/nacos_v/linux/latest/get_nacos.sh |
 | .github/workflows/java_netty_v_linux_latest.yml | java/netty_v/linux/latest | linux | latest | java/netty_v/linux/latest/get_netty.sh |
 | .github/workflows/java_openjdk_v_linux_8.yml | java/openjdk_v/linux/8 | linux | 8 | java/openjdk_v/linux/8/download_openjdk8.sh |
+| .github/workflows/java_phh_ims_linux_latest.yml | java/phh_ims/linux/latest | linux | latest | java/phh_ims/linux/latest/get_phh_ims.sh |
 | .github/workflows/java_poi_v_linux_latest.yml | java/poi_v/linux/latest | linux | latest | java/poi_v/linux/latest/get_poi.sh |
 | .github/workflows/java_pulsar_v_linux_latest.yml | java/pulsar_v/linux/latest | linux | latest | java/pulsar_v/linux/latest/get_pulsar.sh |
 | .github/workflows/java_quarkus_v_linux_latest.yml | java/quarkus_v/linux/latest | linux | latest | java/quarkus_v/linux/latest/get_quarkus.sh |
