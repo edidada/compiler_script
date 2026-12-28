@@ -1,0 +1,71 @@
+name: build android/mobiagent/linux/latest
+
+on:
+  push:
+    branches:
+      - 'android/mobiagent/linux/latest'
+  pull_request:
+    branches:
+      - 'android/mobiagent/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -version 2>&1 | sed -n '1p'
+          python3 --version
+          echo "ANDROID_HOME=${ANDROID_HOME:-}"
+          ls -1 "${ANDROID_HOME:-/opt/android-sdk}" | sed -n '1,20p' || true
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'android/mobiagent/linux/latest/get_mobiagent.sh'
+          './android/mobiagent/linux/latest/get_mobiagent.sh'
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobiagent-linux-latest
+          path: source/_mobiagent_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14

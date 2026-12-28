@@ -13,6 +13,7 @@
 | .github/workflows/android_lineageos_linux_latest.yml | android/lineageos/linux/latest | linux | latest | android/lineageos/linux/latest/build_lineageos.sh |
 | .github/workflows/android_md360player_linux_latest.yml | android/md360player/linux/latest | linux | latest | android/md360player/linux/latest/get_md360player.sh |
 | .github/workflows/android_media3_linux_latest.yml | android/media3/linux/latest | linux | latest | android/media3/linux/latest/get_media3.sh |
+| .github/workflows/android_mobiagent_linux_latest.yml | android/mobiagent/linux/latest | linux | latest | android/mobiagent/linux/latest/get_mobiagent.sh |
 | .github/workflows/android_pano360_linux_latest.yml | android/pano360/linux/latest | linux | latest | android/pano360/linux/latest/get_pano360.sh |
 | .github/workflows/android_spectaculum_linux_latest.yml | android/spectaculum/linux/latest | linux | latest | android/spectaculum/linux/latest/get_spectaculum.sh |
 | .github/workflows/as_nasm_v_linux_latest.yml | as/nasm_v/linux/latest | linux | latest | as/nasm_v/linux/latest/get_nasm.sh |
