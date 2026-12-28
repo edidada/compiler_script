@@ -278,6 +278,7 @@
 | .github/workflows/python_bevfusion_adlab_linux_latest.yml | python/bevfusion_adlab/linux/latest | linux | latest | python/bevfusion_adlab/linux/latest/get_bevfusion_adlab.sh |
 | .github/workflows/python_conan_v_linux_latest.yml | python/conan_v/linux/latest | linux | latest | python/conan_v/linux/latest/get_conan.sh |
 | .github/workflows/python_deepfacelive_windows_latest.yml | python/deepfacelive/windows/latest | windows | latest | python/deepfacelive/windows/latest/get_deepfacelive.sh |
+| .github/workflows/python_droidrun_linux_latest.yml | python/droidrun/linux/latest | linux | latest | python/droidrun/linux/latest/get_droidrun.sh |
 | .github/workflows/python_faust_linux_latest.yml | python/faust/linux/latest | linux | latest | python/faust/linux/latest/get_faust.sh |
 | .github/workflows/python_lmdeploy_linux_latest.yml | python/lmdeploy/linux/latest | linux | latest | python/lmdeploy/linux/latest/get_lmdeploy.sh |
 | .github/workflows/python_lookout_linux_latest.yml | python/lookout/linux/latest | linux | latest | python/lookout/linux/latest/get_lookout.sh |
