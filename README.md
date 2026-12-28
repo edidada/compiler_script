@@ -274,6 +274,7 @@
 | .github/workflows/python_3ddfa_v2_linux_latest.yml | python/3ddfa_v2/linux/latest | linux | latest | python/3ddfa_v2/linux/latest/get_3ddfa_v2.sh |
 | .github/workflows/python_agy_remote_linux_latest.yml | python/agy_remote/linux/latest | linux | latest | python/agy_remote/linux/latest/get_agy_remote.sh |
 | .github/workflows/python_apache_hugegraph_ai_linux_latest.yml | python/apache_hugegraph_ai/linux/latest | linux | latest | python/apache_hugegraph_ai/linux/latest/get_apache_hugegraph_ai.sh |
+| .github/workflows/python_app_agent_linux_latest.yml | python/app_agent/linux/latest | linux | latest | python/app_agent/linux/latest/get_app_agent.sh |
 | .github/workflows/python_areno_linux_latest.yml | python/areno/linux/latest | linux | latest | python/areno/linux/latest/get_areno.sh |
 | .github/workflows/python_bevfusion_mit_linux_latest.yml | python/bevfusion_mit/linux/latest | linux | latest | python/bevfusion_mit/linux/latest/get_bevfusion_mit.sh |
 | .github/workflows/python_bevfusion_adlab_linux_latest.yml | python/bevfusion_adlab/linux/latest | linux | latest | python/bevfusion_adlab/linux/latest/get_bevfusion_adlab.sh |
