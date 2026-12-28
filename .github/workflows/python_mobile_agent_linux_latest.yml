@@ -1,0 +1,51 @@
+name: build python/mobile_agent/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/mobile_agent/linux/latest'
+  pull_request:
+    branches:
+      - 'python/mobile_agent/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/mobile_agent/linux/latest/get_mobile_agent.sh'
+          './python/mobile_agent/linux/latest/get_mobile_agent.sh'
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-agent-linux-latest
+          path: source/_mobile_agent_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
