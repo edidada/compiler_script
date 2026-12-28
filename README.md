@@ -195,6 +195,7 @@
 | .github/workflows/go_abaci_bot_linux_latest.yml | go/abaci_bot/linux/latest | linux | latest | go/abaci_bot/linux/latest/get_abaci_bot.sh |
 | .github/workflows/go_dragonfly_client_linux_latest.yml | go/dragonfly_client/linux/latest | linux | latest | go/dragonfly_client/linux/latest/get_dragonfly_client.sh |
 | .github/workflows/go_dubbo_go_linux_latest.yml | go/dubbo_go/linux/latest | linux | latest | go/dubbo_go/linux/latest/get_dubbo_go.sh |
+| .github/workflows/go_ella_core_linux_latest.yml | go/ella_core/linux/latest | linux | latest | go/ella_core/linux/latest/get_ella_core.sh |
 | .github/workflows/go_excelize_linux_latest.yml | go/excelize/linux/latest | linux | latest | go/excelize/linux/latest/get_excelize.sh |
 | .github/workflows/go_frp_v_linux_latest.yml | go/frp_v/linux/latest | linux | latest | go/frp_v/linux/latest/get_frp.sh |
 | .github/workflows/go_go_linux_1_24_13.yml | go/go/linux/1_24_13 | linux | 1_24_13 | go/go/linux/1_24_13/get_go_1_24_13_linux.sh |
