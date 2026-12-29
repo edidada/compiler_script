@@ -379,6 +379,7 @@
 | .github/workflows/rust_starship_macos_latest.yml | rust/starship/macos/latest | macos | latest | rust/starship/macos/latest/get_rust.sh |
 | .github/workflows/rust_starship_windows_1_26_0.yml | rust/starship/windows/1_26_0 | windows | 1_26_0 | rust/starship/windows/1_26_0/get_rust.ps1 |
 | .github/workflows/rust_starship_windows_latest.yml | rust/starship/windows/latest | windows | latest | rust/starship/windows/latest/get_rust.ps1 |
+| .github/workflows/rust_tree_sitter_linux_latest.yml | rust/tree_sitter/linux/latest | linux | latest | rust/tree_sitter/linux/latest/get_tree_sitter.sh |
 | .github/workflows/rust_tansu_linux_latest.yml | rust/tansu/linux/latest | linux | latest | rust/tansu/linux/latest/build.sh |
 | .github/workflows/rust_tgi_linux_latest.yml | rust/tgi/linux/latest | linux | latest | rust/tgi/linux/latest/get_tgi.sh |
 | .github/workflows/rust_tikv_v_linux_latest.yml | rust/tikv_v/linux/latest | linux | latest | rust/tikv_v/linux/latest/get_tikv.sh |
