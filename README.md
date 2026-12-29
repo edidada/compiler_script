@@ -212,6 +212,7 @@
 | .github/workflows/go_moby_v_linux_latest.yml | go/moby_v/linux/latest | linux | latest | go/moby_v/linux/latest/get_moby.sh |
 | .github/workflows/go_ollama_linux_latest.yml | go/ollama/linux/latest | linux | latest | go/ollama/linux/latest/get_ollama.sh |
 | .github/workflows/go_open_code_review_linux_latest.yml | go/open_code_review/linux/latest | linux | latest | go/open_code_review/linux/latest/get_open_code_review.sh |
+| .github/workflows/go_openflare_linux_latest.yml | go/openflare/linux/latest | linux | latest | go/openflare/linux/latest/get_openflare.sh |
 | .github/workflows/go_openruyi_linux_latest.yml | go/openruyi/linux/latest | linux | latest | go/openruyi/linux/latest/get_openruyi.sh |
 | .github/workflows/go_pixiu_linux_latest.yml | go/pixiu/linux/latest | linux | latest | go/pixiu/linux/latest/get_pixiu.sh |
 | .github/workflows/go_podman_linux_5_8_0.yml | go/podman/linux/5_8_0 | linux | 5_8_0 | go/podman/linux/5_8_0/get_podman_linux_5_8_0.sh |
