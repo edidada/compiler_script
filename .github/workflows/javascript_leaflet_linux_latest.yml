@@ -1,0 +1,61 @@
+name: build javascript/leaflet/linux/latest
+
+on:
+  push:
+    branches:
+      - 'javascript/leaflet/linux/latest'
+  pull_request:
+    branches:
+      - 'javascript/leaflet/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,6p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)  nproc: $(nproc)"
+          df -h / | sed -n '1,2p'
+
+      - name: Set up Node.js 26
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'javascript/leaflet/linux/latest/get_leaflet.sh'
+          './javascript/leaflet/linux/latest/get_leaflet.sh'
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: leaflet-linux-x64
+          path: source/_leaflet_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14

@@ -270,6 +270,7 @@
 | .github/workflows/java_tomcat_v_linux_9.yml | java/tomcat_v/linux/9 | linux | 9 | java/tomcat_v/linux/9/get_tomcat.sh<br>java/tomcat_v/linux/9/get_tomcat9.sh |
 | .github/workflows/java_vertx_v_linux_latest.yml | java/vertx_v/linux/latest | linux | latest | java/vertx_v/linux/latest/get_vertx.sh |
 | .github/workflows/javascript_egjs_view360_linux_latest.yml | javascript/egjs_view360/linux/latest | linux | latest | javascript/egjs_view360/linux/latest/get_egjs_view360.sh |
+| .github/workflows/javascript_leaflet_linux_latest.yml | javascript/leaflet/linux/latest | linux | latest | javascript/leaflet/linux/latest/get_leaflet.sh |
 | .github/workflows/javascript_marzipano_linux_latest.yml | javascript/marzipano/linux/latest | linux | latest | javascript/marzipano/linux/latest/get_marzipano.sh |
 | .github/workflows/javascript_pannellum_linux_latest.yml | javascript/pannellum/linux/latest | linux | latest | javascript/pannellum/linux/latest/get_pannellum.sh |
 | .github/workflows/javascript_photo_sphere_viewer_linux_latest.yml | javascript/photo_sphere_viewer/linux/latest | linux | latest | javascript/photo_sphere_viewer/linux/latest/get_photo_sphere_viewer.sh |
