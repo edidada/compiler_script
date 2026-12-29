@@ -306,7 +306,17 @@
 | .github/workflows/python_selenium_v_linux_latest.yml | python/selenium_v/linux/latest | linux | latest | python/selenium_v/linux/latest/get_selenium.sh |
 | .github/workflows/python_tensorrt_llm_linux_latest.yml | python/tensorrt_llm/linux/latest | linux | latest | python/tensorrt_llm/linux/latest/get_tensorrt_llm.sh |
 | .github/workflows/python_transfusion_official_linux_latest.yml | python/transfusion_official/linux/latest | linux | latest | python/transfusion_official/linux/latest/get_transfusion_official.sh |
+| .github/workflows/python_big_vision_linux_latest.yml | python/big_vision/linux/latest | linux | latest | python/big_vision/linux/latest/get_big_vision.sh |
+| .github/workflows/python_clip_linux_latest.yml | python/clip/linux/latest | linux | latest | python/clip/linux/latest/get_clip.sh |
+| .github/workflows/python_codebert_linux_latest.yml | python/codebert/linux/latest | linux | latest | python/codebert/linux/latest/get_codebert.sh |
+| .github/workflows/python_colpali_linux_latest.yml | python/colpali/linux/latest | linux | latest | python/colpali/linux/latest/get_colpali.sh |
+| .github/workflows/python_dinov2_linux_latest.yml | python/dinov2/linux/latest | linux | latest | python/dinov2/linux/latest/get_dinov2.sh |
+| .github/workflows/python_dinov3_linux_latest.yml | python/dinov3/linux/latest | linux | latest | python/dinov3/linux/latest/get_dinov3.sh |
+| .github/workflows/python_flagembedding_linux_latest.yml | python/flagembedding/linux/latest | linux | latest | python/flagembedding/linux/latest/get_flagembedding.sh |
+| .github/workflows/python_open_clip_linux_latest.yml | python/open_clip/linux/latest | linux | latest | python/open_clip/linux/latest/get_open_clip.sh |
+| .github/workflows/python_qwen3_embedding_linux_latest.yml | python/qwen3_embedding/linux/latest | linux | latest | python/qwen3_embedding/linux/latest/get_qwen3_embedding.sh |
 | .github/workflows/python_sentence_transformers_linux_latest.yml | python/sentence_transformers/linux/latest | linux | latest | python/sentence_transformers/linux/latest/get_sentence_transformers.sh |
+| .github/workflows/python_xinference_linux_latest.yml | python/xinference/linux/latest | linux | latest | python/xinference/linux/latest/get_xinference.sh |
 | .github/workflows/rust_anolisa_linux_latest.yml | rust/anolisa/linux/latest | linux | latest | rust/anolisa/linux/latest/get_anolisa.sh |
 | .github/workflows/rust_axum_linux_0_8_9.yml | rust/axum/linux/0_8_9 | linux | 0_8_9 | rust/axum/linux/0_8_9/get_rust.sh |
 | .github/workflows/rust_axum_linux_latest.yml | rust/axum/linux/latest | linux | latest | rust/axum/linux/latest/get_rust.sh |
