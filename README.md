@@ -278,6 +278,7 @@
 | .github/workflows/javascript_openlayers_linux_latest.yml | javascript/openlayers/linux/latest | linux | latest | javascript/openlayers/linux/latest/get_openlayers.sh |
 | .github/workflows/javascript_pannellum_linux_latest.yml | javascript/pannellum/linux/latest | linux | latest | javascript/pannellum/linux/latest/get_pannellum.sh |
 | .github/workflows/javascript_photo_sphere_viewer_linux_latest.yml | javascript/photo_sphere_viewer/linux/latest | linux | latest | javascript/photo_sphere_viewer/linux/latest/get_photo_sphere_viewer.sh |
+| .github/workflows/javascript_ponytail_linux_latest.yml | javascript/ponytail/linux/latest | linux | latest | javascript/ponytail/linux/latest/get_ponytail.sh |
 | .github/workflows/javascript_three_js_linux_latest.yml | javascript/three_js/linux/latest | linux | latest | javascript/three_js/linux/latest/get_threejs.sh |
 | .github/workflows/kotlin_heliberboard_android_latest.yml | kotlin/heliberboard/android/latest | android | latest | kotlin/heliberboard/android/latest/build_heliberboard.sh |
 | .github/workflows/llm_qwen3_8_linux_latest.yml | llm/qwen3_8/linux/latest | linux | latest | llm/qwen3_8/linux/latest/get_model_qwen3_8.sh |
