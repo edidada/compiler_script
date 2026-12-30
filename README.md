@@ -411,6 +411,7 @@
 | .github/workflows/swift_freefall_macos_latest.yml | swift/freefall/macos/latest | macos | latest | swift/freefall/macos/latest/get_freefall.sh |
 | .github/workflows/swift_gpuimage2_macos_latest.yml | swift/gpuimage2/macos/latest | macos | latest | swift/gpuimage2/macos/latest/get_gpuimage2.sh |
 | .github/workflows/swift_gpuimage3_macos_latest.yml | swift/gpuimage3/macos/latest | macos | latest | swift/gpuimage3/macos/latest/get_gpuimage3.sh |
+| .github/workflows/ts_agh_app_posttrain_linux_latest.yml | ts/agh_app_posttrain/linux/latest | linux | latest | ts/agh_app_posttrain/linux/latest/get_agh_app_posttrain.sh |
 | .github/workflows/ts_attu_linux_2_5_12.yml | ts/attu/linux/2_5_12 | linux | 2_5_12 | ts/attu/linux/2_5_12/get_attu.sh |
 | .github/workflows/ts_opencode_linux_1_2_27.yml | ts/opencode/linux/1_2_27 | linux | 1_2_27 | ts/opencode/linux/1_2_27/get_opencode_1_2_27.sh |
 | .github/workflows/ts_veridsh_linux_latest.yml | ts/veridsh/linux/latest | linux | latest | ts/veridsh/linux/latest/get_veridsh.sh |
