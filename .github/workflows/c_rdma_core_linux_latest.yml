@@ -1,0 +1,47 @@
+name: build c/rdma_core/linux/latest
+
+on:
+  push:
+    branches:
+      - 'c/rdma_core/linux/latest'
+  pull_request:
+    branches:
+      - 'c/rdma_core/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # rdma-core（linux-rdma/rdma-core）：RDMA/InfiniBand 用户态库与 provider。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'c/rdma_core/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'c/rdma_core/linux/latest/get_rdma_core.sh'
+          './c/rdma_core/linux/latest/get_rdma_core.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: rdma-core-linux-x64
+          path: source/_rdma_core_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
