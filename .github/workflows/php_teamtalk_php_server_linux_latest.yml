@@ -19,9 +19,15 @@ concurrency:
 jobs:
   build:
     # 蘑菇街 TeamTalk PHP 服务端（TTPHPServer，Yii 1.x Web 后台）。
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 45
     steps:
+      - name: Setup PHP 7.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          extensions: mbstring, xml, sqlite3, pdo_sqlite, mysqli, pdo_mysql
+          coverage: none
       - name: Clone matching private source branch
         env:
           GH_TOKEN: ${{ secrets.COMPILER_PAT }}
