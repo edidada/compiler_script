@@ -1,0 +1,47 @@
+name: build objc/teamtalk_mac_client/macos/latest
+
+on:
+  push:
+    branches:
+      - 'objc/teamtalk_mac_client/macos/latest'
+  pull_request:
+    branches:
+      - 'objc/teamtalk_mac_client/macos/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # mogutt/TTMacClient（Cocoa Xcode 工程，x86_64 Release）。
+    runs-on: macos-latest
+    timeout-minutes: 180
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source \
+            -- --depth=1 --single-branch --branch 'objc/teamtalk_mac_client/macos/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'objc/teamtalk_mac_client/macos/latest/get_teamtalk_mac_client.sh'
+          './objc/teamtalk_mac_client/macos/latest/get_teamtalk_mac_client.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: teamtalk-mac-client-macos-x64
+          path: source/_teamtalk_mac_client_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
