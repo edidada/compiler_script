@@ -430,3 +430,4 @@
 | .github/workflows/rust_congestion_control_linux_latest.yml | rust/congestion_control/linux/latest | linux | latest | rust/congestion_control/linux/latest/get_congestion_control.sh |
 | .github/workflows/zig_shardnet_linux_latest.yml | zig/shardnet/linux/latest | linux | latest | zig/shardnet/linux/latest/get_shardnet.sh |
 | .github/workflows/zig_ustack_linux_latest.yml | zig/ustack/linux/latest | linux | latest | zig/ustack/linux/latest/get_ustack.sh |
+| .github/workflows/java_teamtalk_java_server_linux_latest.yml | java/teamtalk_java_server/linux/latest | linux | latest | java/teamtalk_java_server/linux/latest/get_teamtalk_java_server.sh |
