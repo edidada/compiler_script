@@ -19,7 +19,7 @@ concurrency:
 jobs:
   build:
     # mgjdongxie/TTiOSClient（UIKit + CocoaPods 旧工程，iphonesimulator arm64 Release）。
-    runs-on: macos-latest
+    runs-on: macos-14
     timeout-minutes: 180
     steps:
       - name: Clone matching private source branch
