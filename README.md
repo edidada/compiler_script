@@ -430,3 +430,4 @@
 | .github/workflows/rust_congestion_control_linux_latest.yml | rust/congestion_control/linux/latest | linux | latest | rust/congestion_control/linux/latest/get_congestion_control.sh |
 | .github/workflows/zig_shardnet_linux_latest.yml | zig/shardnet/linux/latest | linux | latest | zig/shardnet/linux/latest/get_shardnet.sh |
 | .github/workflows/zig_ustack_linux_latest.yml | zig/ustack/linux/latest | linux | latest | zig/ustack/linux/latest/get_ustack.sh |
+| .github/workflows/cpp_openmpi_linux_latest.yml | cpp/openmpi/linux/latest | linux | latest | cpp/openmpi/linux/latest/get_openmpi.sh |
