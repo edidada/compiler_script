@@ -431,3 +431,14 @@
 | .github/workflows/zig_shardnet_linux_latest.yml | zig/shardnet/linux/latest | linux | latest | zig/shardnet/linux/latest/get_shardnet.sh |
 | .github/workflows/zig_ustack_linux_latest.yml | zig/ustack/linux/latest | linux | latest | zig/ustack/linux/latest/get_ustack.sh |
 | .github/workflows/c_rdma_core_linux_latest.yml | c/rdma_core/linux/latest | linux | latest | c/rdma_core/linux/latest/get_rdma_core.sh |
+| .github/workflows/c_perftest_linux_latest.yml | c/perftest/linux/latest | linux | latest | c/perftest/linux/latest/get_perftest.sh |
+| .github/workflows/cpp_ucx_linux_latest.yml | cpp/ucx/linux/latest | linux | latest | cpp/ucx/linux/latest/get_ucx.sh |
+| .github/workflows/cpp_openmpi_linux_latest.yml | cpp/openmpi/linux/latest | linux | latest | cpp/openmpi/linux/latest/get_openmpi.sh |
+| .github/workflows/cpp_nccl_linux_latest.yml | cpp/nccl/linux/latest | linux | latest | cpp/nccl/linux/latest/get_nccl.sh |
+| .github/workflows/cpp_teamtalk_cpp_server_linux_latest.yml | cpp/teamtalk_cpp_server/linux/latest | linux | latest | cpp/teamtalk_cpp_server/linux/latest/get_teamtalk_cpp_server.sh |
+| .github/workflows/java_teamtalk_java_server_linux_latest.yml | java/teamtalk_java_server/linux/latest | linux | latest | java/teamtalk_java_server/linux/latest/get_teamtalk_java_server.sh |
+| .github/workflows/php_teamtalk_php_server_linux_latest.yml | php/teamtalk_php_server/linux/latest | linux | latest | php/teamtalk_php_server/linux/latest/get_teamtalk_php_server.sh |
+| .github/workflows/cpp_teamtalk_win_client_windows_latest.yml | cpp/teamtalk_win_client/windows/latest | windows | latest | cpp/teamtalk_win_client/windows/latest/get_teamtalk_win_client.ps1 |
+| .github/workflows/cpp_teamtalk5_linux_latest.yml | cpp/teamtalk5/linux/latest | linux | latest | cpp/teamtalk5/linux/latest/get_teamtalk5.sh |
+| .github/workflows/android_teamtalk_android_client_android_latest.yml | android/teamtalk_android_client/android/latest | android | latest | android/teamtalk_android_client/android/latest/get_teamtalk_android_client.sh |
+| .github/workflows/objc_teamtalk_mac_client_macos_latest.yml | objc/teamtalk_mac_client/macos/latest | macos | latest | objc/teamtalk_mac_client/macos/latest/get_teamtalk_mac_client.sh |
