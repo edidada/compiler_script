@@ -1,0 +1,71 @@
+name: build ts/agnes_harness/linux/latest
+
+on:
+  push:
+    branches:
+      - 'ts/agnes_harness/linux/latest'
+  pull_request:
+    branches:
+      - 'ts/agnes_harness/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Agnes Harness（AgnesAI-Labs/agnes-harness，AGH 智能体框架）
+    # 上游是 pnpm workspace（TypeScript），构建固定 Node.js 24.20.0 + pnpm 10.34.5；
+    # 原生模块使用 AGNES_NATIVE_BUILDER=glibc228 在 Docker 中编译以兼容 glibc 2.28+，
+    # 最后以 build:local 产出 packages/cli/dist/local 完整本地发行版并打包 tar.gz。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,3p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)  nproc: $(nproc)"
+          df -h /
+          docker --version
+
+      - name: Set up pnpm 10.34.5
+        uses: pnpm/action-setup@v4
+        with:
+          version: '10.34.5'
+
+      - name: Set up Node.js 24.20.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.20.0'
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'ts/agnes_harness/linux/latest'
+
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'ts/agnes_harness/linux/latest/get_agnes_harness.sh'
+          './ts/agnes_harness/linux/latest/get_agnes_harness.sh'
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: agnes-harness-linux-x64
+          path: source/_agnes_harness_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
