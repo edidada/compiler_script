@@ -1,0 +1,47 @@
+name: build android/teamtalk_android_client/android/latest
+
+on:
+  push:
+    branches:
+      - 'android/teamtalk_android_client/android/latest'
+  pull_request:
+    branches:
+      - 'android/teamtalk_android_client/android/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # kittaaron/TTAndroidClient（Eclipse/ADT 旧工程，生成最小 AGP Gradle 工程编译 Release APK）。
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source \
+            -- --depth=1 --single-branch --branch 'android/teamtalk_android_client/android/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'android/teamtalk_android_client/android/latest/get_teamtalk_android_client.sh'
+          './android/teamtalk_android_client/android/latest/get_teamtalk_android_client.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: teamtalk-android-client-android-apk
+          path: source/_teamtalk_android_client_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
