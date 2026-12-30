@@ -1,0 +1,47 @@
+name: build cpp/teamtalk5/linux/latest
+
+on:
+  push:
+    branches:
+      - 'cpp/teamtalk5/linux/latest'
+  pull_request:
+    branches:
+      - 'cpp/teamtalk5/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # BearWare/TeamTalk5 核心共享库（libTeamTalk5.so / libTeamTalk5Pro.so）。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source \
+            -- --depth=1 --single-branch --branch 'cpp/teamtalk5/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'cpp/teamtalk5/linux/latest/get_teamtalk5.sh'
+          './cpp/teamtalk5/linux/latest/get_teamtalk5.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: teamtalk5-linux-x64
+          path: source/_teamtalk5_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
