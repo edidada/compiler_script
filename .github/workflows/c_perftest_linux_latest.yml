@@ -1,0 +1,47 @@
+name: build c/perftest/linux/latest
+
+on:
+  push:
+    branches:
+      - 'c/perftest/linux/latest'
+  pull_request:
+    branches:
+      - 'c/perftest/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # perftest（linux-rdma/perftest）：InfiniBand / RoCE 性能测试工具集。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'c/perftest/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'c/perftest/linux/latest/get_perftest.sh'
+          './c/perftest/linux/latest/get_perftest.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: perftest-linux-x64
+          path: source/_perftest_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
