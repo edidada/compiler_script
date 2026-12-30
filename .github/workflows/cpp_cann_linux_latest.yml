@@ -1,0 +1,61 @@
+name: build cpp/cann/linux/latest
+
+on:
+  push:
+    branches:
+      - 'cpp/cann/linux/latest'
+  pull_request:
+    branches:
+      - 'cpp/cann/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # CANN（gitcode.com/cann/runtime）：华为昇腾异构计算架构运行时源码构建。
+    # 最新稳定 tag 动态解析；从官方镜像安装配套 toolkit，--build_host_only 生成 run 包。
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Free disk space and add swap
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL 2>/dev/null || true
+          sudo swapoff /mnt/swapfile 2>/dev/null || true
+          sudo rm -f /mnt/swapfile
+          sudo fallocate -l 8G /mnt/swapfile || sudo dd if=/dev/zero of=/mnt/swapfile bs=1M count=8192 status=none
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          df -h /
+          free -h
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'cpp/cann/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'cpp/cann/linux/latest/get_cann.sh'
+          './cpp/cann/linux/latest/get_cann.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: cann-runtime-linux-x86_64
+          path: source/_cann_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
