@@ -1,0 +1,47 @@
+name: build php/teamtalk_php_server/linux/latest
+
+on:
+  push:
+    branches:
+      - 'php/teamtalk_php_server/linux/latest'
+  pull_request:
+    branches:
+      - 'php/teamtalk_php_server/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # 蘑菇街 TeamTalk PHP 服务端（TTPHPServer，Yii 1.x Web 后台）。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'php/teamtalk_php_server/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'php/teamtalk_php_server/linux/latest/get_teamtalk_php_server.sh'
+          './php/teamtalk_php_server/linux/latest/get_teamtalk_php_server.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: teamtalk-php-server-linux-x64
+          path: source/_teamtalk_php_server_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
