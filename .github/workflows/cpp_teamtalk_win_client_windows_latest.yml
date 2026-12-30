@@ -1,0 +1,44 @@
+name: build cpp/teamtalk_win_client/windows/latest
+
+on:
+  push:
+    branches:
+      - 'cpp/teamtalk_win_client/windows/latest'
+  pull_request:
+    branches:
+      - 'cpp/teamtalk_win_client/windows/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # 蘑菇街 TeamTalk Windows 客户端（vki/TTWinClient，VS2013/MFC 工程重定向到 v143）。
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$env:GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'cpp/teamtalk_win_client/windows/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: pwsh
+        run: |
+          & './cpp/teamtalk_win_client/windows/latest/get_teamtalk_win_client.ps1'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: teamtalk-win-client-windows-x86
+          path: source/_teamtalk_win_client_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
