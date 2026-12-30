@@ -443,3 +443,4 @@
 | .github/workflows/android_teamtalk_android_client_android_latest.yml | android/teamtalk_android_client/android/latest | android | latest | android/teamtalk_android_client/android/latest/get_teamtalk_android_client.sh |
 | .github/workflows/objc_teamtalk_mac_client_macos_latest.yml | objc/teamtalk_mac_client/macos/latest | macos | latest | objc/teamtalk_mac_client/macos/latest/get_teamtalk_mac_client.sh |
 | .github/workflows/objc_teamtalk_ios_client_ios_latest.yml | objc/teamtalk_ios_client/ios/latest | ios | latest | objc/teamtalk_ios_client/ios/latest/get_teamtalk_ios_client.sh |
+| .github/workflows/cpp_cann_linux_latest.yml | cpp/cann/linux/latest | linux | latest | cpp/cann/linux/latest/get_cann.sh |
