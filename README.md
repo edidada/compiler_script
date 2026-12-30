@@ -429,3 +429,4 @@
 | .github/workflows/rust_rat_congestion_linux_latest.yml | rust/rat_congestion/linux/latest | linux | latest | rust/rat_congestion/linux/latest/get_rat_congestion.sh |
 | .github/workflows/rust_congestion_control_linux_latest.yml | rust/congestion_control/linux/latest | linux | latest | rust/congestion_control/linux/latest/get_congestion_control.sh |
 | .github/workflows/zig_shardnet_linux_latest.yml | zig/shardnet/linux/latest | linux | latest | zig/shardnet/linux/latest/get_shardnet.sh |
+| .github/workflows/zig_ustack_linux_latest.yml | zig/ustack/linux/latest | linux | latest | zig/ustack/linux/latest/get_ustack.sh |
