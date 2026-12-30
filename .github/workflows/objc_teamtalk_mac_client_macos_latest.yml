@@ -19,7 +19,7 @@ concurrency:
 jobs:
   build:
     # mogutt/TTMacClient（Cocoa Xcode 工程，x86_64 Release）。
-    runs-on: macos-14
+    runs-on: macos-latest
     timeout-minutes: 180
     steps:
       - name: Clone matching private source branch
