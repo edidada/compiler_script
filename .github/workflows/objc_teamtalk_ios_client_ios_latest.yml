@@ -1,0 +1,47 @@
+name: build objc/teamtalk_ios_client/ios/latest
+
+on:
+  push:
+    branches:
+      - 'objc/teamtalk_ios_client/ios/latest'
+  pull_request:
+    branches:
+      - 'objc/teamtalk_ios_client/ios/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # mgjdongxie/TTiOSClient（UIKit + CocoaPods 旧工程，iphonesimulator arm64 Release）。
+    runs-on: macos-15
+    timeout-minutes: 180
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source \
+            -- --depth=1 --single-branch --branch 'objc/teamtalk_ios_client/ios/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'objc/teamtalk_ios_client/ios/latest/get_teamtalk_ios_client.sh'
+          './objc/teamtalk_ios_client/ios/latest/get_teamtalk_ios_client.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: teamtalk-ios-client-ios-arm64
+          path: source/_teamtalk_ios_client_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
