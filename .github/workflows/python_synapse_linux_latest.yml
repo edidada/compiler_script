@@ -1,0 +1,58 @@
+name: build python/synapse/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/synapse/linux/latest'
+  pull_request:
+    branches:
+      - 'python/synapse/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Matrix Synapse（element-hq/synapse）：Python Matrix homeserver + Rust 扩展。
+    # 动态解析最新稳定 tag，Python 3.12 + Rust 工具链用 maturin 构建 wheel 并冒烟导入。
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'python/synapse/linux/latest'
+
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/synapse/linux/latest/get_synapse.sh'
+          './python/synapse/linux/latest/get_synapse.sh'
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: matrix-synapse-linux-amd64
+          path: source/_synapse_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
