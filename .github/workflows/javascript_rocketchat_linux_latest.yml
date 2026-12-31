@@ -1,0 +1,67 @@
+name: build javascript/rocketchat/linux/latest
+
+on:
+  push:
+    branches:
+      - 'javascript/rocketchat/linux/latest'
+  pull_request:
+    branches:
+      - 'javascript/rocketchat/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Rocket.Chat（RocketChat/Rocket.Chat）：Node.js 开源即时通讯平台 monorepo。
+    # 动态解析最新稳定 tag，Node 24.22.3 + yarn 4；先 yarn build 构建 workspace 包并安装 Meteor，再构建 apps/meteor，输出 release tar.gz。
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - name: Set up Node 24.22.3
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+
+      - name: Create 4GB swap
+        shell: bash
+        run: |
+          set -euo pipefail
+          SWAP=/swapfile_ci
+          sudo rm -f "$SWAP"
+          sudo fallocate -l 4G "$SWAP" || sudo dd if=/dev/zero of="$SWAP" bs=1M count=4096
+          sudo chmod 600 "$SWAP"
+          sudo mkswap "$SWAP"
+          sudo swapon "$SWAP"
+          free -h
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'javascript/rocketchat/linux/latest'
+
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'javascript/rocketchat/linux/latest/get_rocketchat.sh'
+          './javascript/rocketchat/linux/latest/get_rocketchat.sh'
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: rocketchat-linux-amd64
+          path: source/_rocketchat_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
