@@ -19,7 +19,7 @@ concurrency:
 jobs:
   build:
     # Rocket.Chat（RocketChat/Rocket.Chat）：Node.js 开源即时通讯平台 monorepo。
-    # 动态解析最新稳定 tag，Node 24.22.3 + yarn 4/turbo 构建 apps/meteor，输出 release tar.gz。
+    # 动态解析最新稳定 tag，Node 24.22.3 + yarn 4；先 yarn build 构建 workspace 包并安装 Meteor，再构建 apps/meteor，输出 release tar.gz。
     runs-on: ubuntu-22.04
     timeout-minutes: 360
     steps:
