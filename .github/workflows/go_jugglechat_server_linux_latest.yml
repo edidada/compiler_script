@@ -1,0 +1,56 @@
+name: build go/jugglechat_server/linux/latest
+
+on:
+  push:
+    branches:
+      - 'go/jugglechat_server/linux/latest'
+  pull_request:
+    branches:
+      - 'go/jugglechat_server/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # JuggleChat Server（juggleim/jugglechat-server）：Go 即时通讯业务服务端。
+    # 动态解析最新稳定 tag，编译内嵌 Web 资源的 appserver 二进制并打包配置示例。
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - name: Set up Go 1.23.2
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.2'
+          cache: false
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'go/jugglechat_server/linux/latest'
+
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'go/jugglechat_server/linux/latest/get_jugglechat_server.sh'
+          './go/jugglechat_server/linux/latest/get_jugglechat_server.sh'
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: jugglechat-server-linux-amd64
+          path: source/_jugglechat_server_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
