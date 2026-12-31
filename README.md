@@ -451,3 +451,11 @@
 | .github/workflows/python_ragflow_linux_latest.yml | python/ragflow/linux/latest | linux | latest | python/ragflow/linux/latest/get_ragflow.sh |
 | .github/workflows/python_vllm_ascend_linux_latest.yml | python/vllm_ascend/linux/latest | linux | latest | python/vllm_ascend/linux/latest/get_vllm_ascend.sh |
 | .github/workflows/cpp_mindie_linux_latest.yml | cpp/mindie/linux/latest | linux | latest | cpp/mindie/linux/latest/get_mindie.sh |
+| .github/workflows/go_openim_linux_latest.yml | go/openim/linux/latest | linux | latest | go/openim/linux/latest/get_openim.sh |
+| .github/workflows/go_wukongim_linux_latest.yml | go/wukongim/linux/latest | linux | latest | go/wukongim/linux/latest/get_wukongim.sh |
+| .github/workflows/go_juggleim_linux_latest.yml | go/juggleim/linux/latest | linux | latest | go/juggleim/linux/latest/get_juggleim.sh |
+| .github/workflows/go_jugglechat_server_linux_latest.yml | go/jugglechat_server/linux/latest | linux | latest | go/jugglechat_server/linux/latest/get_jugglechat_server.sh |
+| .github/workflows/go_imserver_console_linux_latest.yml | go/imserver_console/linux/latest | linux | latest | go/imserver_console/linux/latest/get_imserver_console.sh |
+| .github/workflows/java_wildfirechat_linux_latest.yml | java/wildfirechat/linux/latest | linux | latest | java/wildfirechat/linux/latest/get_wildfirechat.sh |
+| .github/workflows/java_wildfirechat_app_server_linux_latest.yml | java/wildfirechat_app_server/linux/latest | linux | latest | java/wildfirechat_app_server/linux/latest/get_wildfirechat_app_server.sh |
+| .github/workflows/java_turms_linux_latest.yml | java/turms/linux/latest | linux | latest | java/turms/linux/latest/get_turms.sh |
