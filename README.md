@@ -459,3 +459,5 @@
 | .github/workflows/java_wildfirechat_linux_latest.yml | java/wildfirechat/linux/latest | linux | latest | java/wildfirechat/linux/latest/get_wildfirechat.sh |
 | .github/workflows/java_wildfirechat_app_server_linux_latest.yml | java/wildfirechat_app_server/linux/latest | linux | latest | java/wildfirechat_app_server/linux/latest/get_wildfirechat_app_server.sh |
 | .github/workflows/java_turms_linux_latest.yml | java/turms/linux/latest | linux | latest | java/turms/linux/latest/get_turms.sh |
+| .github/workflows/python_synapse_linux_latest.yml | python/synapse/linux/latest | linux | latest | python/synapse/linux/latest/get_synapse.sh |
+| .github/workflows/javascript_element_web_linux_latest.yml | javascript/element_web/linux/latest | linux | latest | javascript/element_web/linux/latest/get_element_web.sh |
