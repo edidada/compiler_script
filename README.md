@@ -445,3 +445,7 @@
 | .github/workflows/objc_teamtalk_ios_client_ios_latest.yml | objc/teamtalk_ios_client/ios/latest | ios | latest | objc/teamtalk_ios_client/ios/latest/get_teamtalk_ios_client.sh |
 | .github/workflows/cpp_cann_linux_latest.yml | cpp/cann/linux/latest | linux | latest | cpp/cann/linux/latest/get_cann.sh |
 | .github/workflows/rust_impeccable_linux_latest.yml | rust/impeccable/linux/latest | linux | latest | rust/impeccable/linux/latest/get_impeccable.sh |
+| .github/workflows/python_voxcpm_linux_latest.yml | python/voxcpm/linux/latest | linux | latest | python/voxcpm/linux/latest/get_voxcpm.sh |
+| .github/workflows/python_mineru_linux_latest.yml | python/mineru/linux/latest | linux | latest | python/mineru/linux/latest/get_mineru.sh |
+| .github/workflows/python_decepticon_linux_latest.yml | python/decepticon/linux/latest | linux | latest | python/decepticon/linux/latest/get_decepticon.sh |
+| .github/workflows/python_ragflow_linux_latest.yml | python/ragflow/linux/latest | linux | latest | python/ragflow/linux/latest/get_ragflow.sh |
