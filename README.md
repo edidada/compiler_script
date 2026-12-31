@@ -449,3 +449,4 @@
 | .github/workflows/python_mineru_linux_latest.yml | python/mineru/linux/latest | linux | latest | python/mineru/linux/latest/get_mineru.sh |
 | .github/workflows/python_decepticon_linux_latest.yml | python/decepticon/linux/latest | linux | latest | python/decepticon/linux/latest/get_decepticon.sh |
 | .github/workflows/python_ragflow_linux_latest.yml | python/ragflow/linux/latest | linux | latest | python/ragflow/linux/latest/get_ragflow.sh |
+| .github/workflows/python_vllm_ascend_linux_latest.yml | python/vllm_ascend/linux/latest | linux | latest | python/vllm_ascend/linux/latest/get_vllm_ascend.sh |
