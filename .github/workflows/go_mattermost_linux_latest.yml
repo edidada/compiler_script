@@ -79,3 +79,4 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 # smoke check: version output
+# smoke check: root.html output
