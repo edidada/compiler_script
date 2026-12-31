@@ -78,3 +78,4 @@ jobs:
           path: source/_mattermost_build/artifacts/*
           if-no-files-found: error
           retention-days: 14
+# smoke check: version output
