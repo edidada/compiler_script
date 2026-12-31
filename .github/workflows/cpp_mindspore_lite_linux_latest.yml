@@ -49,6 +49,8 @@ jobs:
           gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'cpp/mindspore_lite/linux/latest'
       - name: Execute source script
         working-directory: source
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
         shell: bash
         run: |
           set -euo pipefail
