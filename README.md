@@ -463,3 +463,4 @@
 | .github/workflows/javascript_element_web_linux_latest.yml | javascript/element_web/linux/latest | linux | latest | javascript/element_web/linux/latest/get_element_web.sh |
 | .github/workflows/javascript_rocketchat_linux_latest.yml | javascript/rocketchat/linux/latest | linux | latest | javascript/rocketchat/linux/latest/get_rocketchat.sh |
 | .github/workflows/go_mattermost_linux_latest.yml | go/mattermost/linux/latest | linux | latest | go/mattermost/linux/latest/get_mattermost.sh |
+| .github/workflows/cpp_mindspore_lite_linux_latest.yml | cpp/mindspore_lite/linux/latest | linux | latest | cpp/mindspore_lite/linux/latest/get_mindspore_lite.sh |
