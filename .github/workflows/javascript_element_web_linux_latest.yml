@@ -1,0 +1,61 @@
+name: build javascript/element_web/linux/latest
+
+on:
+  push:
+    branches:
+      - 'javascript/element_web/linux/latest'
+  pull_request:
+    branches:
+      - 'javascript/element_web/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Element Web（element-hq/element-web）：Matrix 官方 Web 客户端（pnpm monorepo）。
+    # 动态解析最新稳定 tag，按上游 layered.sh 流程安装并构建 apps/web，打包 webapp。
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+    steps:
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: '12.30.1'
+          run_install: false
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'javascript/element_web/linux/latest'
+
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'javascript/element_web/linux/latest/get_element_web.sh'
+          './javascript/element_web/linux/latest/get_element_web.sh'
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: element-web-linux-amd64
+          path: source/_element_web_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
