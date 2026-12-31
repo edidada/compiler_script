@@ -1,0 +1,56 @@
+name: build go/openim/linux/latest
+
+on:
+  push:
+    branches:
+      - 'go/openim/linux/latest'
+  pull_request:
+    branches:
+      - 'go/openim/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # OpenIM Server（OpenIMSDK/Open-IM-Server）：Go 即时通讯服务端。
+    # 动态解析最新稳定 tag，用 mage 编译全部服务二进制并冒烟 --help，打包 tar.gz。
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - name: Set up Go 1.26.0
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.0'
+          cache: false
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'go/openim/linux/latest'
+
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'go/openim/linux/latest/get_openim.sh'
+          './go/openim/linux/latest/get_openim.sh'
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: openim-server-linux-amd64
+          path: source/_openim_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
