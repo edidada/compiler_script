@@ -33,7 +33,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24.11.1'
-          cache: false
 
       - name: Install npm 11.6.2
         shell: bash
