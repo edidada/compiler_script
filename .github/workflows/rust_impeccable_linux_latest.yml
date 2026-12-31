@@ -1,0 +1,51 @@
+name: build rust/impeccable/linux/latest
+
+on:
+  push:
+    branches:
+      - 'rust/impeccable/linux/latest'
+  pull_request:
+    branches:
+      - 'rust/impeccable/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Set up Rust（上游 rust-toolchain.toml stable + wasm32 target）
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch "$GITHUB_REF_NAME"
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'rust/impeccable/linux/latest/get_impeccable.sh'
+          './rust/impeccable/linux/latest/get_impeccable.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: impeccable-linux-x64
+          path: source/_impeccable_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14

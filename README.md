@@ -444,3 +444,4 @@
 | .github/workflows/objc_teamtalk_mac_client_macos_latest.yml | objc/teamtalk_mac_client/macos/latest | macos | latest | objc/teamtalk_mac_client/macos/latest/get_teamtalk_mac_client.sh |
 | .github/workflows/objc_teamtalk_ios_client_ios_latest.yml | objc/teamtalk_ios_client/ios/latest | ios | latest | objc/teamtalk_ios_client/ios/latest/get_teamtalk_ios_client.sh |
 | .github/workflows/cpp_cann_linux_latest.yml | cpp/cann/linux/latest | linux | latest | cpp/cann/linux/latest/get_cann.sh |
+| .github/workflows/rust_impeccable_linux_latest.yml | rust/impeccable/linux/latest | linux | latest | rust/impeccable/linux/latest/get_impeccable.sh |
