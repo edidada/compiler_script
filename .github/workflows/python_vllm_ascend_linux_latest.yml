@@ -1,0 +1,49 @@
+name: build python/vllm_ascend/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/vllm_ascend/linux/latest'
+  pull_request:
+    branches:
+      - 'python/vllm_ascend/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # vLLM-Ascend（github.com/vllm-project/vllm-ascend）：vLLM 的华为昇腾 NPU 后端插件。
+    # 最新稳定 tag（vX.Y.Z / vX.Y.Z.postN）动态解析；无 NPU 环境以 COMPILE_CUSTOM_KERNELS=0
+    # 构建纯 Python wheel（SOC_VERSION=ascend910b1 -> A2），校验元数据/入口点/包内容与 _build_info。
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'python/vllm_ascend/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/vllm_ascend/linux/latest/get_vllm_ascend.sh'
+          './python/vllm_ascend/linux/latest/get_vllm_ascend.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: vllm-ascend-linux-x86_64
+          path: source/_vllm_ascend_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
