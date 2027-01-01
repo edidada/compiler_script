@@ -474,3 +474,6 @@
 | .github/workflows/go_hatchet_linux_latest.yml | go/hatchet/linux/latest | linux | latest | go/hatchet/linux/latest/get_hatchet.sh |
 | .github/workflows/python_deer_flow_linux_latest.yml | python/deer_flow/linux/latest | linux | latest | python/deer_flow/linux/latest/get_deer_flow.sh |
 | .github/workflows/c_nfs_ganesha_linux_latest.yml | c/nfs_ganesha/linux/latest | linux | latest | c/nfs_ganesha/linux/latest/get_nfs_ganesha.sh |
+| .github/workflows/cpp_beegfs_linux_latest.yml | cpp/beegfs/linux/latest | linux | latest | cpp/beegfs/linux/latest/get_beegfs.sh |
+| .github/workflows/c_daos_linux_latest.yml | c/daos/linux/latest | linux | latest | c/daos/linux/latest/get_daos.sh |
+| .github/workflows/c_lustre_linux_latest.yml | c/lustre/linux/latest | linux | latest | c/lustre/linux/latest/get_lustre.sh |
