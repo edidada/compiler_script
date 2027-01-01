@@ -1,0 +1,50 @@
+name: build c/lustre/linux/latest
+
+on:
+  push:
+    branches:
+      - 'c/lustre/linux/latest'
+  pull_request:
+    branches:
+      - 'c/lustre/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Lustre 2.17.0（lustre/lustre-release）用户态工具与客户端库：
+    # autogen.sh + configure + make + make install DESTDIR=stage。
+    # 显式 --disable-modules --disable-server --disable-tests 等，只产 lfs/lctl/lnetctl/
+    # mount.lustre/libnetconfig/liblustreapi 等用户态产物，不编内核模块。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'c/lustre/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'c/lustre/linux/latest/get_lustre.sh'
+          './c/lustre/linux/latest/get_lustre.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: lustre-linux-x64
+          path: source/_lustre_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
