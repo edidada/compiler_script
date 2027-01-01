@@ -1,0 +1,58 @@
+name: build ts/shannon/linux/latest
+
+on:
+  push:
+    branches:
+      - 'ts/shannon/linux/latest'
+  pull_request:
+    branches:
+      - 'ts/shannon/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Shannon（KeygraphHQ/shannon）：AI 渗透测试 CLI（pnpm workspace + tsdown）。
+    # 按上游 release 流程 pnpm install --frozen-lockfile，构建 @keygraph/shannon
+    # 的 dist/index.mjs，npm pack 后实际 npm install 烟测，产出 npm tarball。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: '10.33.0'
+          run_install: false
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'ts/shannon/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'ts/shannon/linux/latest/get_shannon.sh'
+          './ts/shannon/linux/latest/get_shannon.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: shannon-linux-x64
+          path: source/_shannon_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
