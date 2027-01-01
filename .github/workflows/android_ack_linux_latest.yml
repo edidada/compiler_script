@@ -1,0 +1,104 @@
+name: build android/ack/linux/latest
+
+# Android Common Kernel (ACK) GKI arm64 源码同步 + Bazel/Kleaf 构建。
+# 清单来自 kernel/manifest 的 common-android17-6.18 分支，不是 AOSP platform manifest。
+# 脚本只选择性同步 //common:kernel_aarch64_dist 所需项目，并用 --config=fast 构建，
+# 以适配 GitHub 托管 ubuntu-24.04 runner 的 4 vCPU / 16 GB 内存 / 磁盘空间。
+on:
+  push:
+    branches: ['android/ack/linux/latest']
+  pull_request:
+    branches: ['android/ack/linux/latest']
+  workflow_dispatch:
+    inputs:
+      ack_branch:
+        description: 'ACK manifest 分支'
+        required: false
+        default: 'common-android17-6.18'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Free disk space on hosted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "==== Disk before cleanup ===="
+          df -h / || true
+          for d in \
+            /usr/local/lib/android \
+            /usr/share/dotnet \
+            /opt/hostedtoolcache \
+            /usr/local/share/boost \
+            /usr/share/swift \
+            /usr/local/swift \
+            /opt/az \
+            /usr/local/aws-cli \
+            /usr/local/aws-sam-cli \
+            /usr/lib/jvm \
+            /usr/local/lib/node_modules \
+            /usr/local/share/powershell \
+            /usr/share/chromium \
+            /usr/lib/chromium-browser \
+            /opt/google/chrome \
+            /opt/firefox \
+            /usr/local/share/phantomjs \
+            /opt/microsoft \
+            /usr/local/share/heroku \
+            /usr/local/share/chruby \
+            /usr/local/share/rbenv \
+            /usr/local/share/sbt \
+            /usr/share/apache-maven-* \
+            /usr/share/gradle* \
+            /usr/local/lib/R \
+            /usr/lib/R \
+            /opt/conda \
+            /usr/share/miniconda \
+            /opt/ghc \
+            /usr/local/.ghcup \
+            /home/runner/.ghcup; do
+            if [ -e "$d" ]; then
+              echo "Removing $d"
+              sudo rm -rf -- "$d" || true
+            fi
+          done
+          sudo apt-get clean || true
+          sudo rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*.deb || true
+          echo "==== Disk after cleanup ===="
+          df -h / || true
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source \
+            -- --depth=1 --single-branch --branch 'android/ack/linux/latest'
+
+      - name: Sync ACK and build GKI arm64 with Bazel/Kleaf
+        working-directory: source
+        shell: bash
+        env:
+          ACK_BRANCH: ${{ github.event.inputs.ack_branch || 'common-android17-6.18' }}
+        run: |
+          set -euo pipefail
+          chmod +x 'android/ack/linux/latest/get_ack.sh'
+          './android/ack/linux/latest/get_ack.sh'
+
+      - name: Upload ACK kernel artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-ack-${{ github.event.inputs.ack_branch || 'common-android17-6.18' }}-linux-aarch64
+          path: source/_ack_build/artifacts/*
+          if-no-files-found: error
+          compression-level: 0

@@ -477,3 +477,4 @@
 | .github/workflows/cpp_beegfs_linux_latest.yml | cpp/beegfs/linux/latest | linux | latest | cpp/beegfs/linux/latest/get_beegfs.sh |
 | .github/workflows/c_daos_linux_latest.yml | c/daos/linux/latest | linux | latest | c/daos/linux/latest/get_daos.sh |
 | .github/workflows/c_lustre_linux_latest.yml | c/lustre/linux/latest | linux | latest | c/lustre/linux/latest/get_lustre.sh |
+| .github/workflows/android_ack_linux_latest.yml | android/ack/linux/latest | linux | latest | android/ack/linux/latest/get_ack.sh |
