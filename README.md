@@ -466,3 +466,4 @@
 | .github/workflows/cpp_mindspore_lite_linux_latest.yml | cpp/mindspore_lite/linux/latest | linux | latest | cpp/mindspore_lite/linux/latest/get_mindspore_lite.sh |
 | .github/workflows/python_mindspore_linux_latest.yml | python/mindspore/linux/latest | linux | latest | python/mindspore/linux/latest/get_mindspore.sh |
 | .github/workflows/python_agent_sprite_forge_linux_latest.yml | python/agent_sprite_forge/linux/latest | linux | latest | python/agent_sprite_forge/linux/latest/get_agent_sprite_forge.sh |
+| .github/workflows/kotlin_shizuku_android_latest.yml | kotlin/shizuku/android/latest | android | latest | kotlin/shizuku/android/latest/get_shizuku.sh |

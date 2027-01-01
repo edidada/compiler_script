@@ -1,0 +1,68 @@
+name: build kotlin/shizuku/android/latest
+
+on:
+  push:
+    branches:
+      - 'kotlin/shizuku/android/latest'
+  pull_request:
+    branches:
+      - 'kotlin/shizuku/android/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Shizuku（RikkaApps/Shizuku）是 Kotlin + Java 的 Android 工程，上游 CI
+    # （.github/workflows/app.yml）用的是 JDK 21 + ubuntu-latest + `./gradlew :manager:assemble`。
+    # 编译最重的是 NDK 29（manager/src/main/jni 的 CMake 编 libshizuku.so，四 ABI）和
+    # Gradle 8.14 / AGP 8.10；platforms;android-36 / build-tools;36.0.0 / ndk / cmake
+    # 都由脚本按工程 build.gradle 里现读的版本用 sdkmanager 安装，不在 workflow 里写死。
+    # versionName/versionCode 依赖 git 提交计数，脚本会完整克隆上游历史并初始化 api 子模块。
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    steps:
+      - name: Show runner toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sed -n '1,6p' /etc/os-release
+          echo "uname: $(uname -s)/$(uname -m)"
+          echo "free: $(df -h / | tail -1)"
+      - name: Set up JDK 21（上游 CI 钉的版本）
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'kotlin/shizuku/android/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'kotlin/shizuku/android/latest/get_shizuku.sh'
+          './kotlin/shizuku/android/latest/get_shizuku.sh'
+      - name: Upload built APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: shizuku-android-apk
+          path: source/_shizuku_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
