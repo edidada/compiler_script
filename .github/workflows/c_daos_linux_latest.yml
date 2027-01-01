@@ -1,0 +1,55 @@
+name: build c/daos/linux/latest
+
+on:
+  push:
+    branches:
+      - 'c/daos/linux/latest'
+  pull_request:
+    branches:
+      - 'c/daos/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # DAOS v2.8.1（Extreme-Scale Distributed Storage）按上游 Dockerfile.ubuntu 用 SCons 构建：
+    # 先用 --build-deps=only 编 argobots/PMDK/SPDK/libfabric/mercury/UCX 等第三方依赖并装到
+    # /opt/daos，再编 DAOS 本体（含 Go 控制面 daos_server/daos_agent/dmg/daos）。产物为
+    # /opt/daos 安装树 + BUILD_INFO.txt 的 tar.gz。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Set up Go 1.23.x
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'c/daos/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'c/daos/linux/latest/get_daos.sh'
+          './c/daos/linux/latest/get_daos.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: daos-linux-x64
+          path: source/_daos_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
