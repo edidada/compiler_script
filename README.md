@@ -465,3 +465,4 @@
 | .github/workflows/go_mattermost_linux_latest.yml | go/mattermost/linux/latest | linux | latest | go/mattermost/linux/latest/get_mattermost.sh |
 | .github/workflows/cpp_mindspore_lite_linux_latest.yml | cpp/mindspore_lite/linux/latest | linux | latest | cpp/mindspore_lite/linux/latest/get_mindspore_lite.sh |
 | .github/workflows/python_mindspore_linux_latest.yml | python/mindspore/linux/latest | linux | latest | python/mindspore/linux/latest/get_mindspore.sh |
+| .github/workflows/python_agent_sprite_forge_linux_latest.yml | python/agent_sprite_forge/linux/latest | linux | latest | python/agent_sprite_forge/linux/latest/get_agent_sprite_forge.sh |
