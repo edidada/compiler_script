@@ -1,0 +1,53 @@
+name: build python/maigret/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/maigret/linux/latest'
+  pull_request:
+    branches:
+      - 'python/maigret/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Maigret（soxoj/maigret）：用户名 OSINT 工具（Python / poetry-core）。
+    # 构建 wheel + sdist，独立 venv 安装 wheel 及全部运行时依赖，
+    # 验证元数据、库导入、maigret --version 与 --help。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'python/maigret/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/maigret/linux/latest/get_maigret.sh'
+          './python/maigret/linux/latest/get_maigret.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: maigret-linux-x64
+          path: source/_maigret_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
