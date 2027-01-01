@@ -1,0 +1,54 @@
+name: build ts/raea/linux/latest
+
+on:
+  push:
+    branches:
+      - 'ts/raea/linux/latest'
+  pull_request:
+    branches:
+      - 'ts/raea/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # raea（shinyobjectz/raea）：Bun/TypeScript 渲染引擎。
+    # 按上游 release.yml 的 Linux 引擎流程安装 FFmpeg/Vulkan/编译依赖，
+    # 由 deploy/engine/pack.mjs 构建自包含发行包（含渲染冒烟），
+    # 打包 raea-linux-x86_64.tar.gz 并冒烟 help/--version。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.2'
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'ts/raea/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'ts/raea/linux/latest/get_raea.sh'
+          './ts/raea/linux/latest/get_raea.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: raea-linux-x64
+          path: source/_raea_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
