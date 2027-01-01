@@ -1,0 +1,50 @@
+name: build c/nfs_ganesha/linux/latest
+
+on:
+  push:
+    branches:
+      - 'c/nfs_ganesha/linux/latest'
+  pull_request:
+    branches:
+      - 'c/nfs_ganesha/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # nfs-ganesha V16.0（NFS-Ganesha，用户态 NFSv3/v4/v4.1 服务器）：
+    # CMake 构建 src/，用 BUILD_CONFIG=vfs_only 只编本地文件系统 FSAL
+    # （VFS/MEM/NULL/PROXY_V3），显式关闭 Lustre/Ceph/GPFS/Gluster/RGW 等重量级后端，
+    # 并初始化 libntirpc / libkmip 子模块。产物为 stage 安装树 tar.gz。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'c/nfs_ganesha/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'c/nfs_ganesha/linux/latest/get_nfs_ganesha.sh'
+          './c/nfs_ganesha/linux/latest/get_nfs_ganesha.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: nfs-ganesha-linux-x64
+          path: source/_nfs_ganesha_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14

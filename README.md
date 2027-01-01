@@ -473,3 +473,4 @@
 | .github/workflows/ts_raea_linux_latest.yml | ts/raea/linux/latest | linux | latest | ts/raea/linux/latest/get_raea.sh |
 | .github/workflows/go_hatchet_linux_latest.yml | go/hatchet/linux/latest | linux | latest | go/hatchet/linux/latest/get_hatchet.sh |
 | .github/workflows/python_deer_flow_linux_latest.yml | python/deer_flow/linux/latest | linux | latest | python/deer_flow/linux/latest/get_deer_flow.sh |
+| .github/workflows/c_nfs_ganesha_linux_latest.yml | c/nfs_ganesha/linux/latest | linux | latest | c/nfs_ganesha/linux/latest/get_nfs_ganesha.sh |
