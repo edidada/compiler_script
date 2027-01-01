@@ -1,0 +1,56 @@
+name: build python/deer_flow/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/deer_flow/linux/latest'
+  pull_request:
+    branches:
+      - 'python/deer_flow/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # DeerFlow（bytedance/deer-flow）：Python 后端 uv workspace。
+    # uv build 构建 deerflow-harness 与 deerflow-extension-api 的 wheel/sdist，
+    # 基于 backend/uv.lock 建立运行时 venv，用 wheel 覆盖安装并验证导入、
+    # 元数据和 deerflow --help 冒烟。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'python/deer_flow/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/deer_flow/linux/latest/get_deer_flow.sh'
+          './python/deer_flow/linux/latest/get_deer_flow.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: deer-flow-linux-x64
+          path: source/_deer_flow_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
