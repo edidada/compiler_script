@@ -467,3 +467,9 @@
 | .github/workflows/python_mindspore_linux_latest.yml | python/mindspore/linux/latest | linux | latest | python/mindspore/linux/latest/get_mindspore.sh |
 | .github/workflows/python_agent_sprite_forge_linux_latest.yml | python/agent_sprite_forge/linux/latest | linux | latest | python/agent_sprite_forge/linux/latest/get_agent_sprite_forge.sh |
 | .github/workflows/kotlin_shizuku_android_latest.yml | kotlin/shizuku/android/latest | android | latest | kotlin/shizuku/android/latest/get_shizuku.sh |
+| .github/workflows/ts_shannon_linux_latest.yml | ts/shannon/linux/latest | linux | latest | ts/shannon/linux/latest/get_shannon.sh |
+| .github/workflows/python_maigret_linux_latest.yml | python/maigret/linux/latest | linux | latest | python/maigret/linux/latest/get_maigret.sh |
+| .github/workflows/rust_firecrawl_linux_latest.yml | rust/firecrawl/linux/latest | linux | latest | rust/firecrawl/linux/latest/get_firecrawl.sh |
+| .github/workflows/ts_raea_linux_latest.yml | ts/raea/linux/latest | linux | latest | ts/raea/linux/latest/get_raea.sh |
+| .github/workflows/go_hatchet_linux_latest.yml | go/hatchet/linux/latest | linux | latest | go/hatchet/linux/latest/get_hatchet.sh |
+| .github/workflows/python_deer_flow_linux_latest.yml | python/deer_flow/linux/latest | linux | latest | python/deer_flow/linux/latest/get_deer_flow.sh |
