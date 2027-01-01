@@ -1,0 +1,51 @@
+name: build rust/firecrawl/linux/latest
+
+on:
+  push:
+    branches:
+      - 'rust/firecrawl/linux/latest'
+  pull_request:
+    branches:
+      - 'rust/firecrawl/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Firecrawl Local（firecrawl/firecrawl 仓库 apps/local）：独立 Rust 二进制。
+    # cargo build --release --locked 构建 firecrawl-local，冒烟 --version/--help，
+    # 打包 Linux x86_64 二进制 tar.gz。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'rust/firecrawl/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'rust/firecrawl/linux/latest/get_firecrawl.sh'
+          './rust/firecrawl/linux/latest/get_firecrawl.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: firecrawl-linux-x64
+          path: source/_firecrawl_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
