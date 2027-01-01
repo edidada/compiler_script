@@ -1,0 +1,67 @@
+name: build go/hatchet/linux/latest
+
+on:
+  push:
+    branches:
+      - 'go/hatchet/linux/latest'
+  pull_request:
+    branches:
+      - 'go/hatchet/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Hatchet（hatchet-dev/hatchet）：Go 工作流编排平台 CLI（go 1.26.10）。
+    # 解析最新稳定 tag，先按 .goreleaser.yml 用 Node 24/pnpm 构建内嵌 Web 控制台，
+    # 再 CGO_ENABLED=0 编译 hatchet 二进制并注入版本，冒烟 --version/--help。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: '10.34.9'
+          run_install: false
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.10'
+          cache: false
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'go/hatchet/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'go/hatchet/linux/latest/get_hatchet.sh'
+          './go/hatchet/linux/latest/get_hatchet.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: hatchet-linux-x64
+          path: source/_hatchet_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
