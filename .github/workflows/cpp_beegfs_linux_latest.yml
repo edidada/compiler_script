@@ -1,0 +1,54 @@
+name: build cpp/beegfs/linux/latest
+
+on:
+  push:
+    branches:
+      - 'cpp/beegfs/linux/latest'
+  pull_request:
+    branches:
+      - 'cpp/beegfs/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # BeeGFS 8.5.0 用户态组件：C++ 服务（meta/storage/mon/fsck/event_listener/beeond）、
+    # Rust mgmtd（rust-toolchain 1.94）与 Go CLI（go.mod 要求 Go 1.27.5）。
+    # 不构建 client_module 内核模块；脚本把三部分装进同一 stage 并打成 tar.gz。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Set up Go 1.27.5
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'cpp/beegfs/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'cpp/beegfs/linux/latest/get_beegfs.sh'
+          './cpp/beegfs/linux/latest/get_beegfs.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: beegfs-linux-x64
+          path: source/_beegfs_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
