@@ -1,0 +1,56 @@
+name: build python/funasr/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/funasr/linux/latest'
+  pull_request:
+    branches:
+      - 'python/funasr/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # FunASR（modelscope/FunASR，含 Paraformer/SenseVoice）：uv build 产出
+    # funasr 根包与 runtime/python/{onnxruntime,libtorch} 的 funasr_onnx/funasr_torch
+    # wheel+sdist，twine --strict 校验；独立 venv 安装 CPU PyTorch 与三个 wheel，
+    # 验证 Paraformer/SenseVoice 类导入、版本与 funasr --help，不下载模型权重。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'python/funasr/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/funasr/linux/latest/get_funasr.sh'
+          './python/funasr/linux/latest/get_funasr.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: funasr-linux-x64
+          path: source/_funasr_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
