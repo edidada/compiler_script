@@ -478,3 +478,4 @@
 | .github/workflows/c_daos_linux_latest.yml | c/daos/linux/latest | linux | latest | c/daos/linux/latest/get_daos.sh |
 | .github/workflows/c_lustre_linux_latest.yml | c/lustre/linux/latest | linux | latest | c/lustre/linux/latest/get_lustre.sh |
 | .github/workflows/android_ack_linux_latest.yml | android/ack/linux/latest | linux | latest | android/ack/linux/latest/get_ack.sh |
+| .github/workflows/python_unsloth_linux_latest.yml | python/unsloth/linux/latest | linux | latest | python/unsloth/linux/latest/get_unsloth.sh |

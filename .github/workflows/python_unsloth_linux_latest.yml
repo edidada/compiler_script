@@ -1,0 +1,59 @@
+name: build python/unsloth/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/unsloth/linux/latest'
+  pull_request:
+    branches:
+      - 'python/unsloth/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # unsloth（unslothai/unsloth）：LLM 微调/运行框架 + Studio。
+    # npm build Studio 前端，python -m build 产出 sdist/wheel，twine --strict
+    # 与 wheel 内容校验，独立 venv 验证 Studio 后端导入及 unsloth CLI 冒烟。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'python/unsloth/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/unsloth/linux/latest/get_unsloth.sh'
+          './python/unsloth/linux/latest/get_unsloth.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsloth-linux-x64
+          path: source/_unsloth_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
