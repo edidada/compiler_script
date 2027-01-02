@@ -1,0 +1,55 @@
+name: build python/wenet/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/wenet/linux/latest'
+  pull_request:
+    branches:
+      - 'python/wenet/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # WeNet（wenet-e2e/wenet）：uv build 产出 wheel/sdist，twine --strict 校验；
+    # 独立 venv 预装 CPU PyTorch/torchaudio 后安装 wheel，验证包内 Paraformer/
+    # SenseVoice/Whisper 模型模块导入与 wenet --help 冒烟。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'python/wenet/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/wenet/linux/latest/get_wenet.sh'
+          './python/wenet/linux/latest/get_wenet.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: wenet-linux-x64
+          path: source/_wenet_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
