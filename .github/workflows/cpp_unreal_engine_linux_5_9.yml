@@ -1,0 +1,87 @@
+name: build cpp/unreal_engine/linux/5_9
+
+on:
+  push:
+    branches:
+      - 'cpp/unreal_engine/linux/5_9'
+  pull_request:
+    branches:
+      - 'cpp/unreal_engine/linux/5_9'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # Unreal Engine 5.9 最小可验证构建：BlankProgram（控制台 Hello World）。
+    # 上游 EpicGames/UnrealEngine 为私有仓库（需 COMPILER_PAT 授权），
+    # script 侧 blobless + sparse 浅克隆，只拉取构建 BlankProgram 所需的源码与宿主二进制依赖。
+    # Windows / Linux / macOS 三宿主各产出 BlankProgram 与运行验证输出。
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            arch: x86_64
+          - os: ubuntu-24.04
+            arch: x86_64
+          - os: macos-latest
+            arch: arm64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 360
+    steps:
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install Linux clang 20 toolchain
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            which clang-20 lld-20 llvm-20 libclang-rt-20-dev
+          sudo ln -sf /usr/bin/clang++-20 /usr/local/bin/clang++
+          sudo ln -sf /usr/bin/clang-20 /usr/local/bin/clang
+          sudo ln -sf /usr/bin/llvm-ar-20 /usr/local/bin/llvm-ar
+          sudo ln -sf /usr/bin/llvm-objcopy-20 /usr/local/bin/llvm-objcopy
+          sudo ln -sf /usr/bin/ld.lld-20 /usr/local/bin/ld.lld
+          clang++ --version
+
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Windows runner 默认 core.autocrlf=true 会把 .sh 转成 CRLF 让 bash 报错
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'cpp/unreal_engine/linux/5_9'
+
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+          UE_TOKEN: ${{ secrets.UE_TOKEN }}
+        run: |
+          set -euo pipefail
+          # 不用 `chmod +x --`：macOS 的 BSD chmod 不认 --
+          chmod +x 'cpp/unreal_engine/linux/5_9/get_unreal.sh'
+          './cpp/unreal_engine/linux/5_9/get_unreal.sh'
+
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: unreal-engine-5.9-${{ matrix.os }}-${{ matrix.arch }}
+          path: source/_unreal_engine_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
