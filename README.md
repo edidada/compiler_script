@@ -478,3 +478,4 @@
 | .github/workflows/c_daos_linux_latest.yml | c/daos/linux/latest | linux | latest | c/daos/linux/latest/get_daos.sh |
 | .github/workflows/c_lustre_linux_latest.yml | c/lustre/linux/latest | linux | latest | c/lustre/linux/latest/get_lustre.sh |
 | .github/workflows/android_ack_linux_latest.yml | android/ack/linux/latest | linux | latest | android/ack/linux/latest/get_ack.sh |
+| .github/workflows/javascript_react_bits_linux_latest.yml | javascript/react_bits/linux/latest | linux | latest | javascript/react_bits/linux/latest/get_react_bits.sh |
