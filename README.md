@@ -486,3 +486,6 @@
 | .github/workflows/python_speech_to_speech_linux_latest.yml | python/speech_to_speech/linux/latest | linux | latest | python/speech_to_speech/linux/latest/get_speech_to_speech.sh |
 | .github/workflows/python_unsloth_linux_latest.yml | python/unsloth/linux/latest | linux | latest | python/unsloth/linux/latest/get_unsloth.sh |
 | .github/workflows/python_whisper_linux_latest.yml | python/whisper/linux/latest | linux | latest | python/whisper/linux/latest/get_whisper.sh |
+| .github/workflows/python_funasr_linux_latest.yml | python/funasr/linux/latest | linux | latest | python/funasr/linux/latest/get_funasr.sh |
+| .github/workflows/python_wenet_linux_latest.yml | python/wenet/linux/latest | linux | latest | python/wenet/linux/latest/get_wenet.sh |
+| .github/workflows/cpp_sensevoice_linux_latest.yml | cpp/sensevoice/linux/latest | linux | latest | cpp/sensevoice/linux/latest/get_sensevoice.sh |
