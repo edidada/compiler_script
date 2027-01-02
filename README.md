@@ -479,3 +479,7 @@
 | .github/workflows/c_lustre_linux_latest.yml | c/lustre/linux/latest | linux | latest | c/lustre/linux/latest/get_lustre.sh |
 | .github/workflows/android_ack_linux_latest.yml | android/ack/linux/latest | linux | latest | android/ack/linux/latest/get_ack.sh |
 | .github/workflows/rust_nv_uefi_unlocker_linux_latest.yml | rust/nv_uefi_unlocker/linux/latest | linux | latest | rust/nv_uefi_unlocker/linux/latest/get_nv_uefi_unlocker.sh |
+| .github/workflows/shell_skills_linux_latest.yml | shell/skills/linux/latest | linux | latest | shell/skills/linux/latest/get_skills.sh |
+| .github/workflows/javascript_react_bits_linux_latest.yml | javascript/react_bits/linux/latest | linux | latest | javascript/react_bits/linux/latest/get_react_bits.sh |
+| .github/workflows/python_speech_to_speech_linux_latest.yml | python/speech_to_speech/linux/latest | linux | latest | python/speech_to_speech/linux/latest/get_speech_to_speech.sh |
+| .github/workflows/python_unsloth_linux_latest.yml | python/unsloth/linux/latest | linux | latest | python/unsloth/linux/latest/get_unsloth.sh |
