@@ -71,6 +71,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+          UE_TOKEN: ${{ secrets.UE_TOKEN }}
         run: |
           set -euo pipefail
           # 不用 `chmod +x --`：macOS 的 BSD chmod 不认 --
