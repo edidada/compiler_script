@@ -489,3 +489,4 @@
 | .github/workflows/python_funasr_linux_latest.yml | python/funasr/linux/latest | linux | latest | python/funasr/linux/latest/get_funasr.sh |
 | .github/workflows/python_wenet_linux_latest.yml | python/wenet/linux/latest | linux | latest | python/wenet/linux/latest/get_wenet.sh |
 | .github/workflows/cpp_sensevoice_linux_latest.yml | cpp/sensevoice/linux/latest | linux | latest | cpp/sensevoice/linux/latest/get_sensevoice.sh |
+| .github/workflows/python_skycua_linux_latest.yml | python/skycua/linux/latest | linux | latest | python/skycua/linux/latest/get_skycua.sh |

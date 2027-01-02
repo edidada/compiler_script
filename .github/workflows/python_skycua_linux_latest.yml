@@ -1,0 +1,55 @@
+name: build python/skycua/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/skycua/linux/latest'
+  pull_request:
+    branches:
+      - 'python/skycua/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # SkyCUA（Accio-org/SkyCUA）：uv build 产出 skycua wheel/sdist，twine --strict 校验；
+    # 独立 venv 安装 CPU PyTorch/torchvision、wheel[test]（Transformers/serve 依赖），
+    # 验证站点包导入、内置 agent_venus_assets、skycua-serve --help 与上游 pytest。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'python/skycua/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/skycua/linux/latest/get_skycua.sh'
+          './python/skycua/linux/latest/get_skycua.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: skycua-linux-x64
+          path: source/_skycua_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
