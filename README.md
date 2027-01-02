@@ -485,3 +485,4 @@
 | .github/workflows/javascript_react_bits_linux_latest.yml | javascript/react_bits/linux/latest | linux | latest | javascript/react_bits/linux/latest/get_react_bits.sh |
 | .github/workflows/python_speech_to_speech_linux_latest.yml | python/speech_to_speech/linux/latest | linux | latest | python/speech_to_speech/linux/latest/get_speech_to_speech.sh |
 | .github/workflows/python_unsloth_linux_latest.yml | python/unsloth/linux/latest | linux | latest | python/unsloth/linux/latest/get_unsloth.sh |
+| .github/workflows/python_whisper_linux_latest.yml | python/whisper/linux/latest | linux | latest | python/whisper/linux/latest/get_whisper.sh |
