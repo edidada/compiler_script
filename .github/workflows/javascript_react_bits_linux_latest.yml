@@ -1,0 +1,53 @@
+name: build javascript/react_bits/linux/latest
+
+on:
+  push:
+    branches:
+      - 'javascript/react_bits/linux/latest'
+  pull_request:
+    branches:
+      - 'javascript/react_bits/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # react-bits（DavidHDev/react-bits）：React 动画组件库与文档站。
+    # npm ci 后执行 npm run build 生成静态站点（含 registry/SEO/sitemap 等），
+    # 通过本地 HTTP 服务验证 dist 首页与 llms.txt，产出站点 tar.gz。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'javascript/react_bits/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'javascript/react_bits/linux/latest/get_react_bits.sh'
+          './javascript/react_bits/linux/latest/get_react_bits.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: react-bits-linux-x64
+          path: source/_react_bits_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
