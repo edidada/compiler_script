@@ -1,0 +1,53 @@
+name: build shell/skills/linux/latest
+
+on:
+  push:
+    branches:
+      - 'shell/skills/linux/latest'
+  pull_request:
+    branches:
+      - 'shell/skills/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # mattpocock/skills：Agent Skills（Markdown + shell 脚本 + Node 校验工具）。
+    # npm ci 后执行 frontmatter/plugin-version 校验、node --check、bash -n，
+    # 运行 list-skills.sh 冒烟并产出源码包与技能包 tar.gz。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'shell/skills/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'shell/skills/linux/latest/get_skills.sh'
+          './shell/skills/linux/latest/get_skills.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: skills-linux-x64
+          path: source/_skills_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
