@@ -1,0 +1,53 @@
+name: build rust/nv_uefi_unlocker/linux/latest
+
+on:
+  push:
+    branches:
+      - 'rust/nv_uefi_unlocker/linux/latest'
+  pull_request:
+    branches:
+      - 'rust/nv_uefi_unlocker/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # nv-uefi-unlocker（physicsdolphin/nv-uefi-unlocker）：UEFI 预驱动 NVIDIA GPU 解锁工具。
+    # Cargo workspace 构建 host release（assets）、x86_64-unknown-uefi loader
+    # （默认 readonly + diag 特性）以及 detached falcgen 主机工具，冒烟后打包。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Set up Rust toolchain (stable + x86_64-unknown-uefi)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-uefi
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'rust/nv_uefi_unlocker/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'rust/nv_uefi_unlocker/linux/latest/get_nv_uefi_unlocker.sh'
+          './rust/nv_uefi_unlocker/linux/latest/get_nv_uefi_unlocker.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: nv-uefi-unlocker-linux-x64
+          path: source/_nv_uefi_unlocker_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
