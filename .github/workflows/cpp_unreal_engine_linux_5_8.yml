@@ -47,7 +47,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            clang-20 lld-20 llvm-20 libclang-rt-20-dev
+            which clang-20 lld-20 llvm-20 libclang-rt-20-dev
           sudo ln -sf /usr/bin/clang++-20 /usr/local/bin/clang++
           sudo ln -sf /usr/bin/clang-20 /usr/local/bin/clang
           sudo ln -sf /usr/bin/llvm-ar-20 /usr/local/bin/llvm-ar
