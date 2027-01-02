@@ -1,0 +1,55 @@
+name: build python/speech_to_speech/linux/latest
+
+on:
+  push:
+    branches:
+      - 'python/speech_to_speech/linux/latest'
+  pull_request:
+    branches:
+      - 'python/speech_to_speech/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # speech-to-speech（huggingface/speech-to-speech）：低延迟语音到语音管线。
+    # uv build 构建 wheel/sdist，twine --strict 校验，独立 venv 安装 wheel
+    # 并运行上游 tests/install_smoke.py 与 CLI --help 冒烟，不下载模型权重。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'python/speech_to_speech/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'python/speech_to_speech/linux/latest/get_speech_to_speech.sh'
+          './python/speech_to_speech/linux/latest/get_speech_to_speech.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: speech-to-speech-linux-x64
+          path: source/_speech_to_speech_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
