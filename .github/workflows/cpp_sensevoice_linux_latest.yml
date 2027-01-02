@@ -1,0 +1,49 @@
+name: build cpp/sensevoice/linux/latest
+
+on:
+  push:
+    branches:
+      - 'cpp/sensevoice/linux/latest'
+  pull_request:
+    branches:
+      - 'cpp/sensevoice/linux/latest'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # SenseVoice（QwenAudio/SenseVoice）：CMake 构建 runtime/llama.cpp 的
+    # llama-funasr-sensevoice / llama-funasr-vad / sensevoice-server，
+    # 运行 ctest、server contract 与 stream client 测试，不下载模型权重。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Clone matching private source branch
+        env:
+          GH_TOKEN: ${{ secrets.COMPILER_PAT }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          gh repo clone "$GITHUB_REPOSITORY_OWNER/github_codespaces_compile" source -- --depth=1 --single-branch --branch 'cpp/sensevoice/linux/latest'
+      - name: Execute source script
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x 'cpp/sensevoice/linux/latest/get_sensevoice.sh'
+          './cpp/sensevoice/linux/latest/get_sensevoice.sh'
+      - name: Upload built packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: sensevoice-runtime-linux-x64
+          path: source/_sensevoice_build/artifacts/*
+          if-no-files-found: error
+          retention-days: 14
